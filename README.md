@@ -7,13 +7,8 @@
 | Lavender (лавандовая) | `czr.iconpack.lavender` |
 | Rose (розовая) | `czr.iconpack.rose` |
 
-## Как получить APK (без ПК и ADB)
-
-1. Создайте репозиторий на GitHub и загрузите содержимое этой папки в ветку `main`.
-2. Вкладка **Actions** → **Build icon pack APK** → **Run workflow** (или он запустится сам при push).
-3. После сборки скачайте артефакт `czr-icon-pack`: внутри `app-lavender-release.apk` и `app-rose-release.apk`.
-
-Сборка: AGP 8.9.1, Gradle 8.14.3, JDK 17, compileSdk/targetSdk 36 (Android 16), minSdk 26. Зависимостей нет. APK подписан debug-ключом, поэтому ставится сразу; для публикации подставьте свой `signingConfig`.
+## Как получить APK 
+готовая версия будет в релизах, если ее там нет, то пока проект недоделан!
 
 ## Как устроен пак
 
