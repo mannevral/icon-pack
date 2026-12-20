@@ -412,5 +412,1734 @@
       "net.umschool.umschool_flutter.prod/.MainActivity",
       "ru.umschool_app/ru.umschool_app.MainActivity"
     ]
+  },
+  {
+    "name": "2gis",
+    "src": "mdi:mdiMapMarker",
+    "packages": [
+      "ru.dublgis.dgismobile"
+    ]
+  },
+  {
+    "name": "avito_android",
+    "src": "mdi:mdiTag",
+    "packages": [
+      "com.avito.android"
+    ]
+  },
+  {
+    "name": "alice_ai",
+    "src": "mdi:mdiAccountCheck",
+    "packages": [
+      "com.yandex.aliceapp"
+    ]
+  },
+  {
+    "name": "beri_zaryad",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "ru.berizaryad"
+    ]
+  },
+  {
+    "name": "beeline",
+    "src": "mdi:mdiPhone",
+    "packages": [
+      "ru.beeline.services"
+    ]
+  },
+  {
+    "name": "oneplus_widget",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "net.oneplus.widget"
+    ]
+  },
+  {
+    "name": "oplus_remote",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.oplus.consumerIRApp"
+    ]
+  },
+  {
+    "name": "vkusno_i_tochka",
+    "src": "mdi:mdiShopping",
+    "packages": [
+      "com.apegroup.mcdonaldsrussia"
+    ]
+  },
+  {
+    "name": "wordly",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "one.belousov.wordgame"
+    ]
+  },
+  {
+    "name": "gde_toplivo",
+    "src": "mdi:mdiMapMarker",
+    "packages": [
+      "com.gdebenz.win"
+    ]
+  },
+  {
+    "name": "reshak",
+    "src": "mdi:mdiAccountCheck",
+    "packages": [
+      "com.reshak.gdzapp"
+    ]
+  },
+  {
+    "name": "number_generator",
+    "src": "mdi:mdiCalculator",
+    "packages": [
+      "com.AksiCo.NumGen"
+    ]
+  },
+  {
+    "name": "ded_ai",
+    "src": "mdi:mdiAccountCheck",
+    "packages": [
+      "ru.altspace.dedgpt"
+    ]
+  },
+  {
+    "name": "dixy",
+    "src": "mdi:mdiShopping",
+    "packages": [
+      "com.ru.dixy"
+    ]
+  },
+  {
+    "name": "oneplus_recorder",
+    "src": "mdi:mdiCamera",
+    "packages": [
+      "com.oneplus.soundrecorder"
+    ]
+  },
+  {
+    "name": "oplus_documents",
+    "src": "mdi:mdiFolder",
+    "packages": [
+      "andes.oplus.documentsreader"
+    ]
+  },
+  {
+    "name": "google_docs",
+    "src": "si:siGoogle",
+    "packages": [
+      "com.google.android.apps.docs.editors.docs"
+    ]
+  },
+  {
+    "name": "cloud_office",
+    "src": "mdi:mdiFolder",
+    "packages": [
+      "com.ncloudtech.cloudoffice"
+    ]
+  },
+  {
+    "name": "drom",
+    "src": "mdi:mdiMapMarker",
+    "packages": [
+      "ru.farpost.dromfilter"
+    ]
+  },
+  {
+    "name": "durak_frigate",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.frigatestudios.durak"
+    ]
+  },
+  {
+    "name": "durak_rst",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.rstgames.durak"
+    ]
+  },
+  {
+    "name": "oneplus_notes",
+    "src": "mdi:mdiFolder",
+    "packages": [
+      "com.oneplus.note"
+    ]
+  },
+  {
+    "name": "google_keep",
+    "src": "si:siGoogle",
+    "packages": [
+      "com.google.android.keep"
+    ]
+  },
+  {
+    "name": "zvuk",
+    "src": "mdi:mdiMusic",
+    "packages": [
+      "com.zvooq.openplay"
+    ]
+  },
+  {
+    "name": "itd",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.itd.app"
+    ]
+  },
+  {
+    "name": "kakadu_ai",
+    "src": "mdi:mdiAccountCheck",
+    "packages": [
+      "com.kakadu.ai"
+    ]
+  },
+  {
+    "name": "dep_calculator",
+    "src": "mdi:mdiCalculator",
+    "packages": [
+      "com.depcalc.mobile"
+    ]
+  },
+  {
+    "name": "gcam",
+    "src": "mdi:mdiCamera",
+    "packages": [
+      "com.android.MGC_9_7_047"
+    ]
+  },
+  {
+    "name": "kb_catalog",
+    "src": "mdi:mdiShopping",
+    "packages": [
+      "ru.napoleonit.kb"
+    ]
+  },
+  {
+    "name": "kinopoisk",
+    "src": "mdi:mdiWeb",
+    "packages": [
+      "ru.kinopoisk"
+    ]
+  },
+  {
+    "name": "oneplus_clone_phone",
+    "src": "mdi:mdiPhone",
+    "packages": [
+      "com.oneplus.backuprestore"
+    ]
+  },
+  {
+    "name": "coffeelike",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.coffeelike.app"
+    ]
+  },
+  {
+    "name": "wallet",
+    "src": "mdi:mdiCreditCard",
+    "packages": [
+      "ru.cardsmobile.mw3"
+    ]
+  },
+  {
+    "name": "culture",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "ru.gosuslugi.culture"
+    ]
+  },
+  {
+    "name": "mvideo",
+    "src": "mdi:mdiShopping",
+    "packages": [
+      "ru.filit.mvideo.b2c"
+    ]
+  },
+  {
+    "name": "magnit",
+    "src": "mdi:mdiShopping",
+    "packages": [
+      "ru.tander.magnit"
+    ]
+  },
+  {
+    "name": "yandex_market",
+    "src": "mdi:mdiShopping",
+    "packages": [
+      "ru.beru.android"
+    ]
+  },
+  {
+    "name": "megamarket",
+    "src": "mdi:mdiShopping",
+    "packages": [
+      "ru.megamarket.marketplace"
+    ]
+  },
+  {
+    "name": "app_manager",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.lb.app_manager"
+    ]
+  },
+  {
+    "name": "cpu_monitor",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.glgjing.stark"
+    ]
+  },
+  {
+    "name": "my_school",
+    "src": "mdi:mdiAccountCheck",
+    "packages": [
+      "ru.gosuslugi.school"
+    ]
+  },
+  {
+    "name": "numerogram",
+    "src": "mdi:mdiPhone",
+    "packages": [
+      "ru.drom.numbers"
+    ]
+  },
+  {
+    "name": "heytap_pictorial",
+    "src": "mdi:mdiCamera",
+    "packages": [
+      "com.heytap.pictorial"
+    ]
+  },
+  {
+    "name": "coloros_translate",
+    "src": "mdi:mdiWeb",
+    "packages": [
+      "com.coloros.translate"
+    ]
+  },
+  {
+    "name": "google_translate",
+    "src": "si:siGoogle",
+    "packages": [
+      "com.google.android.apps.translate"
+    ]
+  },
+  {
+    "name": "yandex_translate",
+    "src": "mdi:mdiWeb",
+    "packages": [
+      "ru.yandex.translate"
+    ]
+  },
+  {
+    "name": "weather_m3",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.example.weatherm3"
+    ]
+  },
+  {
+    "name": "poker",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.rstgames.poker"
+    ]
+  },
+  {
+    "name": "find_device",
+    "src": "si:siGoogle",
+    "packages": [
+      "com.google.android.apps.adm"
+    ]
+  },
+  {
+    "name": "russian_post",
+    "src": "mdi:mdiWeb",
+    "packages": [
+      "com.octopod.russianpost.client.android"
+    ]
+  },
+  {
+    "name": "pou",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "me.pou.app"
+    ]
+  },
+  {
+    "name": "pyaterochka",
+    "src": "mdi:mdiShopping",
+    "packages": [
+      "ru.pyaterochka.app.browser"
+    ]
+  },
+  {
+    "name": "timetable",
+    "src": "mdi:mdiCalendar",
+    "packages": [
+      "com.numen.timetable"
+    ]
+  },
+  {
+    "name": "oplus_rider_mode",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.oplus.riderMode"
+    ]
+  },
+  {
+    "name": "samokat",
+    "src": "mdi:mdiShopping",
+    "packages": [
+      "ru.sbcs.store"
+    ]
+  },
+  {
+    "name": "oplus_tips",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.oplus.tips"
+    ]
+  },
+  {
+    "name": "sport_parent",
+    "src": "mdi:mdiAccountCheck",
+    "packages": [
+      "ru.dnevnik.sportparent"
+    ]
+  },
+  {
+    "name": "sleep_timer",
+    "src": "mdi:mdiClockOutline",
+    "packages": [
+      "com.rvappstudios.sleep.timer.off.music.relax"
+    ]
+  },
+  {
+    "name": "youtube_studio",
+    "src": "si:siYoutube",
+    "packages": [
+      "com.google.android.apps.youtube.creator"
+    ]
+  },
+  {
+    "name": "fat_tilcayo",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.tilcayo.fat"
+    ]
+  },
+  {
+    "name": "three_cats_hockey",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.edujoy.cats.hockey.elo"
+    ]
+  },
+  {
+    "name": "yandex_smart_home",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.yandex.iot"
+    ]
+  },
+  {
+    "name": "chemistry",
+    "src": "mdi:mdiCalculator",
+    "packages": [
+      "com.chemistry"
+    ]
+  },
+  {
+    "name": "traffic_racer",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.sadcity.traffic.racer.russian.village"
+    ]
+  },
+  {
+    "name": "shedevrum",
+    "src": "mdi:mdiCamera",
+    "packages": [
+      "com.yandex.shedevrus"
+    ]
+  },
+  {
+    "name": "pdd_exam",
+    "src": "mdi:mdiAccountCheck",
+    "packages": [
+      "org.reactivephone.pdd.lite"
+    ]
+  },
+  {
+    "name": "yandex_weather",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "ru.yandex.weatherplugin"
+    ]
+  },
+  {
+    "name": "yandex_disk",
+    "src": "si:siGoogle",
+    "packages": [
+      "ru.yandex.disk"
+    ]
+  },
+  {
+    "name": "yandex_food",
+    "src": "mdi:mdiShopping",
+    "packages": [
+      "ru.foodfox.client"
+    ]
+  },
+  {
+    "name": "yandex_metro",
+    "src": "mdi:mdiMapMarker",
+    "packages": [
+      "ru.yandex.metro"
+    ]
+  },
+  {
+    "name": "yandex_mail",
+    "src": "mdi:mdiWeb",
+    "packages": [
+      "ru.yandex.mail"
+    ]
+  },
+  {
+    "name": "yandex_telemost",
+    "src": "mdi:mdiWeb",
+    "packages": [
+      "ru.yandex.telemost"
+    ]
+  },
+  {
+    "name": "yandex_key",
+    "src": "mdi:mdiAccountCheck",
+    "packages": [
+      "ru.yandex.key"
+    ]
+  },
+  {
+    "name": "accordion_piano",
+    "src": "mdi:mdiMusic",
+    "packages": [
+      "com.androidaccordion.free"
+    ]
+  },
+  {
+    "name": "aliexpress",
+    "src": "mdi:mdiShopping",
+    "packages": [
+      "ru.aliexpress.buyer"
+    ]
+  },
+  {
+    "name": "android_key_verifier",
+    "src": "si:siGoogle",
+    "packages": [
+      "com.google.android.contactkeys"
+    ]
+  },
+  {
+    "name": "android_safetycore",
+    "src": "si:siGoogle",
+    "packages": [
+      "com.google.android.safetycore"
+    ]
+  },
+  {
+    "name": "antutu_3d",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.antutu.benchmark.full"
+    ]
+  },
+  {
+    "name": "antutu",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.antutu.ABenchMark"
+    ]
+  },
+  {
+    "name": "anydesk",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.anydesk.anydeskandroid"
+    ]
+  },
+  {
+    "name": "arizona",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.arizona21.game"
+    ]
+  },
+  {
+    "name": "ascii_wallpaper",
+    "src": "mdi:mdiCamera",
+    "packages": [
+      "com.asciiwallpaper"
+    ]
+  },
+  {
+    "name": "authenticator",
+    "src": "si:siGoogle",
+    "packages": [
+      "com.google.android.apps.authenticator2"
+    ]
+  },
+  {
+    "name": "badland",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.frogmind.badland"
+    ]
+  },
+  {
+    "name": "bhop_pro",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.begma.bhoppro"
+    ]
+  },
+  {
+    "name": "bitmoji",
+    "src": "mdi:mdiAccountBox",
+    "packages": [
+      "com.bitstrips.imoji"
+    ]
+  },
+  {
+    "name": "block_blast",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.block.juggle"
+    ]
+  },
+  {
+    "name": "brainly",
+    "src": "mdi:mdiAccountCheck",
+    "packages": [
+      "co.brainly"
+    ]
+  },
+  {
+    "name": "brawl_stars",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.supercell.brawlstars"
+    ]
+  },
+  {
+    "name": "burger_king",
+    "src": "mdi:mdiShopping",
+    "packages": [
+      "ru.burgerking"
+    ]
+  },
+  {
+    "name": "capcut",
+    "src": "mdi:mdiCamera",
+    "packages": [
+      "com.lemon.lvoverseas"
+    ]
+  },
+  {
+    "name": "car_parking",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.olzhas.carparking.multyplayer"
+    ]
+  },
+  {
+    "name": "cezar_devices",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.devicebase"
+    ]
+  },
+  {
+    "name": "chain",
+    "src": "mdi:mdiWeb",
+    "packages": [
+      "com.chain.app"
+    ]
+  },
+  {
+    "name": "chatgpt",
+    "src": "mdi:mdiAccountCheck",
+    "packages": [
+      "com.openai.chatgpt"
+    ]
+  },
+  {
+    "name": "claude",
+    "src": "mdi:mdiAccountCheck",
+    "packages": [
+      "com.anthropic.claude"
+    ]
+  },
+  {
+    "name": "oneplus_community",
+    "src": "mdi:mdiWeb",
+    "packages": [
+      "net.oneplus.forums"
+    ]
+  },
+  {
+    "name": "counterflame",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.ScarletWork.CounterFlame"
+    ]
+  },
+  {
+    "name": "crossy_road",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.yodo1.crossyroad"
+    ]
+  },
+  {
+    "name": "cut_the_rope",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.zeptolab.ctr.ads"
+    ]
+  },
+  {
+    "name": "cut_rope_experiments",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.zeptolab.ctrexperiments.ads"
+    ]
+  },
+  {
+    "name": "deepseek",
+    "src": "mdi:mdiAccountCheck",
+    "packages": [
+      "com.deepseek.chat"
+    ]
+  },
+  {
+    "name": "dns",
+    "src": "mdi:mdiShopping",
+    "packages": [
+      "ru.dns.shop.android"
+    ]
+  },
+  {
+    "name": "dotify",
+    "src": "mdi:mdiMusic",
+    "packages": [
+      "com.dotify.app"
+    ]
+  },
+  {
+    "name": "drive_mad",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.martinmagni.drivemad"
+    ]
+  },
+  {
+    "name": "dropwall",
+    "src": "mdi:mdiCamera",
+    "packages": [
+      "com.dropwall.app"
+    ]
+  },
+  {
+    "name": "duckduckgo",
+    "src": "mdi:mdiWeb",
+    "packages": [
+      "com.duckduckgo.mobile.android"
+    ]
+  },
+  {
+    "name": "duet",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.kumobius.android.duet"
+    ]
+  },
+  {
+    "name": "eatventure",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.hwqgrhhjfd.idlefastfood"
+    ]
+  },
+  {
+    "name": "element_x",
+    "src": "mdi:mdiWeb",
+    "packages": [
+      "io.element.android.x"
+    ]
+  },
+  {
+    "name": "epic_plane",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.WalkTalk.FlightMaster"
+    ]
+  },
+  {
+    "name": "escape_madhouse",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.ZtepGC.EscapeFromMadhouse2"
+    ]
+  },
+  {
+    "name": "evernote",
+    "src": "mdi:mdiFolder",
+    "packages": [
+      "com.evernote"
+    ]
+  },
+  {
+    "name": "expressive_files",
+    "src": "mdi:mdiFolder",
+    "packages": [
+      "com.klan3s.files"
+    ]
+  },
+  {
+    "name": "expressive_keyboard",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.expressive.keyboard"
+    ]
+  },
+  {
+    "name": "expressive_launcher",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.example.expressivelauncher"
+    ]
+  },
+  {
+    "name": "exteraless",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.exteraless.app"
+    ]
+  },
+  {
+    "name": "faceit",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.faceit.mobile"
+    ]
+  },
+  {
+    "name": "fancade",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.martinmagni.fancade"
+    ]
+  },
+  {
+    "name": "fc_mobile",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.ea.gp.fifamobile"
+    ]
+  },
+  {
+    "name": "file_transfer",
+    "src": "mdi:mdiFolder",
+    "packages": [
+      "com.somyac.watch.filetransfer"
+    ]
+  },
+  {
+    "name": "fitbit",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.fitbit.FitbitMobile"
+    ]
+  },
+  {
+    "name": "fixprice",
+    "src": "mdi:mdiShopping",
+    "packages": [
+      "ru.bestprice.fixprice"
+    ]
+  },
+  {
+    "name": "flud",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.delphicoder.flud"
+    ]
+  },
+  {
+    "name": "fortnite",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.epicgames.fortnite"
+    ]
+  },
+  {
+    "name": "fr_legends",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.fengiiley.frlegends"
+    ]
+  },
+  {
+    "name": "gamehub",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.xiaoji.egggame"
+    ]
+  },
+  {
+    "name": "gela",
+    "src": "mdi:mdiWeb",
+    "packages": [
+      "live.gela.hap.android"
+    ]
+  },
+  {
+    "name": "geometry_dash",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.robtopx.geometryjump"
+    ]
+  },
+  {
+    "name": "geometry_dash_lite",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.robtopx.geometryjumplite"
+    ]
+  },
+  {
+    "name": "getcontact",
+    "src": "mdi:mdiPhone",
+    "packages": [
+      "app.source.getcontact"
+    ]
+  },
+  {
+    "name": "google_fit",
+    "src": "si:siGoogle",
+    "packages": [
+      "com.google.android.apps.fitness"
+    ]
+  },
+  {
+    "name": "google_one",
+    "src": "si:siGoogle",
+    "packages": [
+      "com.google.android.apps.subscriptions.red"
+    ]
+  },
+  {
+    "name": "google_books",
+    "src": "si:siGoogle",
+    "packages": [
+      "com.google.android.apps.books"
+    ]
+  },
+  {
+    "name": "google_tv",
+    "src": "si:siGoogle",
+    "packages": [
+      "com.google.android.videos"
+    ]
+  },
+  {
+    "name": "grand_mountain",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.toppluva.grandmountain2"
+    ]
+  },
+  {
+    "name": "grok",
+    "src": "mdi:mdiAccountCheck",
+    "packages": [
+      "ai.x.grok"
+    ]
+  },
+  {
+    "name": "guitartuna",
+    "src": "mdi:mdiMusic",
+    "packages": [
+      "com.ovelin.guitartuna"
+    ]
+  },
+  {
+    "name": "happ_proxy",
+    "src": "mdi:mdiWeb",
+    "packages": [
+      "com.happproxy"
+    ]
+  },
+  {
+    "name": "heymelody",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.heytap.headset"
+    ]
+  },
+  {
+    "name": "hiby_music",
+    "src": "mdi:mdiMusic",
+    "packages": [
+      "com.hiby.music"
+    ]
+  },
+  {
+    "name": "highway_overtake",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.hypermonkgames.HighwayOvertake"
+    ]
+  },
+  {
+    "name": "hit_the_island",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.funnmedia.hit_the_island"
+    ]
+  },
+  {
+    "name": "home",
+    "src": "si:siGoogle",
+    "packages": [
+      "com.google.android.apps.chromecast.app"
+    ]
+  },
+  {
+    "name": "hud_speed",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "air.StrelkaHUDFREE"
+    ]
+  },
+  {
+    "name": "idle_egg_factory",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.idle.egg.factory.inc.tycoon"
+    ]
+  },
+  {
+    "name": "idle_miner",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.fluffyfairygames.idleminertycoon"
+    ]
+  },
+  {
+    "name": "idle_oil_well",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.idle.oil.well"
+    ]
+  },
+  {
+    "name": "iglassos",
+    "src": "mdi:mdiCamera",
+    "packages": [
+      "com.eatos.iliquidcolor.glass"
+    ]
+  },
+  {
+    "name": "iherb",
+    "src": "mdi:mdiShopping",
+    "packages": [
+      "com.iherb"
+    ]
+  },
+  {
+    "name": "iliquidos",
+    "src": "mdi:mdiCamera",
+    "packages": [
+      "com.eatos.iliquidos.glass"
+    ]
+  },
+  {
+    "name": "incy",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "llc.itdev.incy"
+    ]
+  },
+  {
+    "name": "inui",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.inuigaming.app"
+    ]
+  },
+  {
+    "name": "invideo_ai",
+    "src": "mdi:mdiCamera",
+    "packages": [
+      "io.invideo.ai"
+    ]
+  },
+  {
+    "name": "kde_connect",
+    "src": "mdi:mdiWeb",
+    "packages": [
+      "org.kde.kdeconnect_tp"
+    ]
+  },
+  {
+    "name": "keeper",
+    "src": "mdi:mdiCreditCard",
+    "packages": [
+      "com.ton_keeper"
+    ]
+  },
+  {
+    "name": "keet",
+    "src": "mdi:mdiWeb",
+    "packages": [
+      "io.keet.app"
+    ]
+  },
+  {
+    "name": "kustom_lwp",
+    "src": "mdi:mdiCamera",
+    "packages": [
+      "org.kustom.wallpaped"
+    ]
+  },
+  {
+    "name": "kustom_widget",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "org.kustom.widget"
+    ]
+  },
+  {
+    "name": "lawnicons",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "app.lawnchair.lawnicons.play"
+    ]
+  },
+  {
+    "name": "liquid_launcher",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.vietbm.liquid.launcherios"
+    ]
+  },
+  {
+    "name": "lm_mini",
+    "src": "mdi:mdiAccountCheck",
+    "packages": [
+      "net.neuro9.lmmini"
+    ]
+  },
+  {
+    "name": "localsend",
+    "src": "mdi:mdiFolder",
+    "packages": [
+      "org.localsend.localsend_app"
+    ]
+  },
+  {
+    "name": "mail_ru",
+    "src": "mdi:mdiWeb",
+    "packages": [
+      "ru.mail.mailapp"
+    ]
+  },
+  {
+    "name": "margy_store",
+    "src": "mdi:mdiShopping",
+    "packages": [
+      "cat.narezany.store"
+    ]
+  },
+  {
+    "name": "margymc",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "cat.narezany.horizon"
+    ]
+  },
+  {
+    "name": "material_photo_widget",
+    "src": "mdi:mdiCamera",
+    "packages": [
+      "com.fibelatti.photowidget"
+    ]
+  },
+  {
+    "name": "material_widgets",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.jndapp.material.widgets.pack"
+    ]
+  },
+  {
+    "name": "mathway",
+    "src": "mdi:mdiCalculator",
+    "packages": [
+      "com.bagatrix.mathway.android"
+    ]
+  },
+  {
+    "name": "mobile_legends",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.mobile.legends"
+    ]
+  },
+  {
+    "name": "moises",
+    "src": "mdi:mdiMusic",
+    "packages": [
+      "ai.moises"
+    ]
+  },
+  {
+    "name": "mountain_bike",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.PixelJoy.MountainBikeXtreme"
+    ]
+  },
+  {
+    "name": "netschool",
+    "src": "mdi:mdiAccountCheck",
+    "packages": [
+      "com.edumobile3"
+    ]
+  },
+  {
+    "name": "nothing_x",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.nothing.smartcenter"
+    ]
+  },
+  {
+    "name": "notvpn",
+    "src": "mdi:mdiWeb",
+    "packages": [
+      "com.notvpn"
+    ]
+  },
+  {
+    "name": "nova_ai",
+    "src": "mdi:mdiAccountCheck",
+    "packages": [
+      "com.scaleup.chatai"
+    ]
+  },
+  {
+    "name": "nova_launcher",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.teslacoilsw.launcher"
+    ]
+  },
+  {
+    "name": "offline_music",
+    "src": "mdi:mdiMusic",
+    "packages": [
+      "com.offlinemusicplayer"
+    ]
+  },
+  {
+    "name": "ohealth",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.heytap.health.international"
+    ]
+  },
+  {
+    "name": "okko",
+    "src": "mdi:mdiWeb",
+    "packages": [
+      "ru.more.play"
+    ]
+  },
+  {
+    "name": "omalauncher",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "dev.omalauncher"
+    ]
+  },
+  {
+    "name": "ometv",
+    "src": "mdi:mdiWeb",
+    "packages": [
+      "omegle.tv"
+    ]
+  },
+  {
+    "name": "onedrive",
+    "src": "mdi:mdiFolder",
+    "packages": [
+      "com.microsoft.skydrive"
+    ]
+  },
+  {
+    "name": "oneplus_buds",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.oneplus.twspods"
+    ]
+  },
+  {
+    "name": "oneplus_store",
+    "src": "mdi:mdiShopping",
+    "packages": [
+      "com.oneplus.mall"
+    ]
+  },
+  {
+    "name": "only_you_here",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "tser.omolgame.free"
+    ]
+  },
+  {
+    "name": "osee",
+    "src": "mdi:mdiCamera",
+    "packages": [
+      "com.coloros.ocrscanner"
+    ]
+  },
+  {
+    "name": "outline",
+    "src": "mdi:mdiWeb",
+    "packages": [
+      "org.outline.android.client"
+    ]
+  },
+  {
+    "name": "outlook",
+    "src": "mdi:mdiWeb",
+    "packages": [
+      "com.microsoft.office.outlook"
+    ]
+  },
+  {
+    "name": "payback3",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "net.apex_designs.pb3"
+    ]
+  },
+  {
+    "name": "perplexity",
+    "src": "mdi:mdiAccountCheck",
+    "packages": [
+      "ai.perplexity.app.android"
+    ]
+  },
+  {
+    "name": "photomath",
+    "src": "mdi:mdiCalculator",
+    "packages": [
+      "com.microblink.photomath"
+    ]
+  },
+  {
+    "name": "pix_wallpapers",
+    "src": "mdi:mdiCamera",
+    "packages": [
+      "com.pashapuma.pix.wallpapers"
+    ]
+  },
+  {
+    "name": "plague_inc",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.miniclip.plagueinc"
+    ]
+  },
+  {
+    "name": "polyfield",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.MA.Polyfield"
+    ]
+  },
+  {
+    "name": "ppsspp",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "org.ppsspp.ppsspp"
+    ]
+  },
+  {
+    "name": "primm",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.lev.expressive"
+    ]
+  },
+  {
+    "name": "qplus",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "ru.mw"
+    ]
+  },
+  {
+    "name": "quizlet",
+    "src": "mdi:mdiAccountCheck",
+    "packages": [
+      "com.quizlet.quizletandroid"
+    ]
+  },
+  {
+    "name": "rider",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.ketchapp.rider"
+    ]
+  },
+  {
+    "name": "robbery_bob",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.chillingo.robberybobfree.android.row"
+    ]
+  },
+  {
+    "name": "robbery_bob2",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.chillingo.robberybob2.android.gplay"
+    ]
+  },
+  {
+    "name": "roblox",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.roblox.client"
+    ]
+  },
+  {
+    "name": "rostics",
+    "src": "mdi:mdiShopping",
+    "packages": [
+      "ru.kfc.kfc_delivery"
+    ]
+  },
+  {
+    "name": "sai",
+    "src": "mdi:mdiFolder",
+    "packages": [
+      "com.mtv.sai"
+    ]
+  },
+  {
+    "name": "shareme",
+    "src": "mdi:mdiFolder",
+    "packages": [
+      "com.xiaomi.midrop"
+    ]
+  },
+  {
+    "name": "shazam",
+    "src": "mdi:mdiMusic",
+    "packages": [
+      "com.shazam.android"
+    ]
+  },
+  {
+    "name": "sjcam",
+    "src": "mdi:mdiCamera",
+    "packages": [
+      "org.jght.sjcam.zone"
+    ]
+  },
+  {
+    "name": "slither",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "air.com.hypah.io.slither"
+    ]
+  },
+  {
+    "name": "smash_hit",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.mediocre.smashhit"
+    ]
+  },
+  {
+    "name": "snake_puzzle",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "puzzle.snakes.puzzle.slithereat.gaming"
+    ]
+  },
+  {
+    "name": "snapseed",
+    "src": "mdi:mdiCamera",
+    "packages": [
+      "com.niksoftware.snapseed"
+    ]
+  },
+  {
+    "name": "sonic",
+    "src": "mdi:mdiMusic",
+    "packages": [
+      "com.vonbruno.sonic"
+    ]
+  },
+  {
+    "name": "soundcloud",
+    "src": "mdi:mdiMusic",
+    "packages": [
+      "com.soundcloud.android"
+    ]
+  },
+  {
+    "name": "special_forces",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.ForgeGames.SpecialForcesGroup2"
+    ]
+  },
+  {
+    "name": "speedtest",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "org.zwanoo.android.speedtest"
+    ]
+  },
+  {
+    "name": "steam_chat",
+    "src": "si:siSteam",
+    "packages": [
+      "com.valvesoftware.android.steam.friendsui"
+    ]
+  },
+  {
+    "name": "steam_link",
+    "src": "si:siSteam",
+    "packages": [
+      "com.valvesoftware.steamlink"
+    ]
+  },
+  {
+    "name": "subway_surf",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.kiloo.subwaysurf"
+    ]
+  },
+  {
+    "name": "suno",
+    "src": "mdi:mdiMusic",
+    "packages": [
+      "com.suno.android"
+    ]
+  },
+  {
+    "name": "supercycle",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.osborntech.supercycle"
+    ]
+  },
+  {
+    "name": "terabox",
+    "src": "mdi:mdiFolder",
+    "packages": [
+      "com.dubox.drive"
+    ]
+  },
+  {
+    "name": "teste",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "apitester.org"
+    ]
+  },
+  {
+    "name": "the_operator",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.Bureau81.OPERATOR"
+    ]
+  },
+  {
+    "name": "todoist",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.todoist"
+    ]
+  },
+  {
+    "name": "tomb_mask",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.playgendary.tom"
+    ]
+  },
+  {
+    "name": "true_surf",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.trueaxis.truesurf"
+    ]
+  },
+  {
+    "name": "universal_installer",
+    "src": "mdi:mdiFolder",
+    "packages": [
+      "app.pwhs.universalinstaller"
+    ]
+  },
+  {
+    "name": "vector",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.nekki.vector"
+    ]
+  },
+  {
+    "name": "viggle_ai",
+    "src": "mdi:mdiCamera",
+    "packages": [
+      "com.warpengine.viggle"
+    ]
+  },
+  {
+    "name": "vita_mahjong",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.vitastudio.mahjong"
+    ]
+  },
+  {
+    "name": "vlc",
+    "src": "mdi:mdiWeb",
+    "packages": [
+      "org.videolan.vlc"
+    ]
+  },
+  {
+    "name": "we_are_warriors",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.vjsjlqvlmp.wearewarriors"
+    ]
+  },
+  {
+    "name": "wearfiles",
+    "src": "mdi:mdiFolder",
+    "packages": [
+      "com.dertefter.wearfiles"
+    ]
+  },
+  {
+    "name": "wheelie_life",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.akdev.wheelielife3"
+    ]
+  },
+  {
+    "name": "whoosh",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.punicapp.whoosh"
+    ]
+  },
+  {
+    "name": "widgetable",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.widgetable.theme.android"
+    ]
+  },
+  {
+    "name": "wild_rift",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.riotgames.league.wildrift"
+    ]
+  },
+  {
+    "name": "word",
+    "src": "mdi:mdiFolder",
+    "packages": [
+      "com.microsoft.office.word"
+    ]
+  },
+  {
+    "name": "worldbox",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.mkarpenko.worldbox"
+    ]
+  },
+  {
+    "name": "wow",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.fugo.wow"
+    ]
+  },
+  {
+    "name": "wps_office",
+    "src": "mdi:mdiFolder",
+    "packages": [
+      "cn.wps.moffice_eng"
+    ]
+  },
+  {
+    "name": "xbox",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.microsoft.xboxone.smartglass"
+    ]
+  },
+  {
+    "name": "xiaomi_home",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.xiaomi.smarthome"
+    ]
+  },
+  {
+    "name": "zen_space",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.oneplus.brickmode"
+    ]
+  },
+  {
+    "name": "zenless_zone_zero",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.HoYoverse.Nap"
+    ]
+  },
+  {
+    "name": "utorrent",
+    "src": "mdi:mdiFolder",
+    "packages": [
+      "com.utorrent.client"
+    ]
   }
 ]
