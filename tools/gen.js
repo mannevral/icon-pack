@@ -65,6 +65,15 @@ function writePng(dir, name, svg) {
 
 const drawableDir = path.join(ROOT, 'app/src/main/res/drawable-nodpi');
 fs.mkdirSync(drawableDir, { recursive: true });
+
+// App launcher icon resources (the pack's own app icon, not an app mapping).
+writePng(drawableDir, 'ic_launcher_foreground', `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}" viewBox="0 0 ${SIZE} ${SIZE}">${glyphMarkup('mdi:mdiApps', STYLE.glyph)}</svg>`);
+const valuesDir = path.join(ROOT, 'app/src/main/res/values');
+fs.mkdirSync(valuesDir, { recursive: true });
+fs.writeFileSync(path.join(valuesDir, 'colors.xml'), `<?xml version="1.0" encoding="utf-8"?>\n<resources><color name="czr_tile">${STYLE.top}</color></resources>\n`);
+const mipmapDir = path.join(ROOT, 'app/src/main/res/mipmap-anydpi-v26');
+fs.mkdirSync(mipmapDir, { recursive: true });
+fs.writeFileSync(path.join(mipmapDir, 'ic_launcher.xml'), `<?xml version="1.0" encoding="utf-8"?>\n<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@color/czr_tile"/><foreground android:drawable="@drawable/ic_launcher_foreground"/><monochrome android:drawable="@drawable/ic_launcher_foreground"/></adaptive-icon>\n`);
 for (const app of apps) {
   writePng(drawableDir, 'czr_' + app.name, tileSvg(app.src, STYLE));
   writePng(drawableDir, 'czr_' + app.name + '_mono', monoSvg(app.src));
