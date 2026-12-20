@@ -5,9 +5,9 @@
     <string name="preview_title">Иконки пака</string>
     <string name="coverage_title">Покрытие на этом устройстве</string>
     <string name="coverage_loading">Считаю установленные приложения…</string>
-    <string name="coverage_fmt">Приложений с лаунчера: %1$d\nТочное сопоставление с иконкой: %2$d\nБез сопоставления: %3$d</string>
-    <string name="uncovered_hint">Покрытие считается только по точным компонентам package/activity. Наличие package name в тематической карте само по себе не считается готовой иконкой. Скопируй список компонентов и пришли его, чтобы добавить точные сопоставления в следующую сборку.</string>
-    <string name="copy_uncovered">Скопировать компоненты без сопоставления</string>
+    <string name="coverage_fmt">Ярлыков приложений: %1$d\nТочное сопоставление для обычного icon pack: %2$d\nМонохромная маска для тематизации: %3$d\nБез маски и сопоставления: %4$d</string>
+    <string name="uncovered_hint">Покрытие разделено честно: точные package/activity сопоставления работают как обычные иконки; монохромные маски работают только в лаунчерах, которые читают grayscale_icon_map.xml и умеют окрашивать их системным акцентом. Кнопка копирует компоненты без точного сопоставления, чтобы расширить обычный icon pack.</string>
+    <string name="copy_uncovered">Скопировать компоненты без точной иконки</string>
     <string name="copied">Список скопирован: %1$d шт.</string>
     <string name="nothing_to_copy">Все приложения уже покрыты</string>
     <string name="apply_title">Как применить</string>
