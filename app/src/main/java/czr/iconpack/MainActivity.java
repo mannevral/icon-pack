@@ -116,7 +116,7 @@ public class MainActivity extends Activity {
             }
             total++;
             String component = pkg + "/" + ri.activityInfo.name;
-            if (filter.components.contains(component)) {
+            if (filter.components.contains(component) || filter.packages.contains(pkg)) {
                 covered++;
             } else {
                 missing.add("<!-- " + ri.loadLabel(pm) + " -->\n<item component=\"ComponentInfo{"
