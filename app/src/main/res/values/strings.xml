@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">ČEZAR Icon Pack</string>
-    <string name="palette_name">Адаптивные системные цвета</string>
+    <string name="palette_name">Светлая и тёмная темы · системный акцент интерфейса</string>
     <string name="preview_title">Иконки пака</string>
     <string name="coverage_title">Покрытие на этом устройстве</string>
     <string name="coverage_loading">Считаю установленные приложения…</string>
@@ -11,5 +11,5 @@
     <string name="copied">Список скопирован: %1$d шт.</string>
     <string name="nothing_to_copy">Все приложения уже покрыты</string>
     <string name="apply_title">Как применить</string>
-    <string name="apply_text">1. Установите APK и выберите ČEZAR в настройках значков, если штатный лаунчер предлагает сторонние пакеты.\n2. Включите автоматические тематические значки / Auto-themed icons в настройках ColorOS/OxygenOS, чтобы неподдерживаемые приложения тоже подстраивались под системную палитру.\n3. Размер самих значков регулируется настройками рабочего стола; рисунок внутри плитки увеличен примерно на 22%, а fallback масштаб — 0.72.</string>
+    <string name="apply_text">1. Установите APK и выберите ČEZAR в настройках значков.\n2. Светлые и тёмные ресурсы приложения и набора выбираются Android автоматически по системной теме.\n3. На Android 12+ акцент интерфейса берётся из системной палитры. Поддержка динамической окраски самих иконок рабочего стола проверяется отдельно на ColorOS.</string>
 </resources>
