@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <version>1</version>
+    <category title="All" />
+    <item drawable="czr_discord" />
+    <item drawable="czr_gmail" />
+    <item drawable="czr_google" />
+    <item drawable="czr_telegram" />
+    <item drawable="czr_youtube" />
+    <item drawable="czr_youtube_music" />
+    <item drawable="czr_tiktok" />
+    <item drawable="czr_whatsapp" />
+    <item drawable="czr_spotify" />
+    <item drawable="czr_pinterest" />
+    <item drawable="czr_chrome" />
+    <item drawable="czr_google_photos" />
+    <item drawable="czr_instagram" />
+    <item drawable="czr_maps" />
+    <item drawable="czr_drive" />
+    <item drawable="czr_google_messages" />
+    <item drawable="czr_play_store" />
+    <item drawable="czr_x" />
+    <item drawable="czr_netflix" />
+    <item drawable="czr_signal" />
+    <item drawable="czr_github" />
+    <item drawable="czr_firefox" />
+    <item drawable="czr_messenger" />
+    <item drawable="czr_facebook" />
+    <item drawable="czr_settings" />
+    <item drawable="czr_phone" />
+    <item drawable="czr_contacts" />
+    <item drawable="czr_calendar" />
+    <item drawable="czr_clock" />
+    <item drawable="czr_calculator" />
+    <item drawable="czr_camera" />
+    <item drawable="czr_files" />
+</resources>

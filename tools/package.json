@@ -1,0 +1,10 @@
+{
+  "name": "czr-icon-pack-tools",
+  "private": true,
+  "description": "Generates PNG icons and appfilter.xml for CZR Icon Pack",
+  "dependencies": {
+    "@mdi/js": "^7.4.47",
+    "@resvg/resvg-js": "^2.6.2",
+    "simple-icons": "^15.0.0"
+  }
+}
