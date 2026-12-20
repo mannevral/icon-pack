@@ -63,6 +63,32 @@ function monoSvg(src) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}" viewBox="0 0 ${SIZE} ${SIZE}">${glyphMarkup(src, '#000000')}</svg>`;
 }
 
+
+function xmlEscape(value) {
+  return String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+}
+
+// Native Android VectorDrawable: resolution-independent paths tintable by the launcher.
+function vectorDrawable(src, color = '#000000') {
+  const [kind, key] = src.split(':');
+  const groupOpen = '<group android:translateX="4.08" android:translateY="4.08" android:scaleX="0.66" android:scaleY="0.66">';
+  let paths = '';
+  if (kind === 'text') {
+    // VectorDrawable has no text primitive; use a vector letter glyph for monogram sources.
+    const letter = key.replace(/[^A-Z0-9]/g, '').slice(0, 1) || 'A';
+    const letters = { A: mdi.mdiAlphaA, B: mdi.mdiAlphaB, C: mdi.mdiAlphaC, D: mdi.mdiAlphaD, E: mdi.mdiAlphaE, F: mdi.mdiAlphaF, G: mdi.mdiAlphaG, H: mdi.mdiAlphaH, I: mdi.mdiAlphaI, J: mdi.mdiAlphaJ, K: mdi.mdiAlphaK, L: mdi.mdiAlphaL, M: mdi.mdiAlphaM, N: mdi.mdiAlphaN, O: mdi.mdiAlphaO, P: mdi.mdiAlphaP, Q: mdi.mdiAlphaQ, R: mdi.mdiAlphaR, S: mdi.mdiAlphaS, T: mdi.mdiAlphaT, U: mdi.mdiAlphaU, V: mdi.mdiAlphaV, W: mdi.mdiAlphaW, X: mdi.mdiAlphaX, Y: mdi.mdiAlphaY, Z: mdi.mdiAlphaZ };
+    paths = '<path android:fillColor="' + color + '" android:pathData="' + xmlEscape(letters[letter] || mdi.mdiAlphabetical) + '"/>';
+  } else if (src === 'custom:umschool') {
+    paths = '<path android:fillColor="@android:color/transparent" android:strokeColor="' + color + '" android:strokeWidth="2.15" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M6.2,10.5v4.1c0,3.2 2.4,5.2 5.8,5.2s5.8,-2 5.8,-5.2v-4.1"/><path android:fillColor="' + color + '" android:pathData="M2.8,7.4L12,3l9.2,4.4L12,11.8z"/><path android:fillColor="@android:color/transparent" android:strokeColor="' + color + '" android:strokeWidth="2.15" android:strokeLineCap="round" android:pathData="M19.2,9.2v4.1"/>';
+  } else {
+    paths = '<path android:fillColor="' + color + '" android:pathData="' + xmlEscape(glyphPath(src)) + '"/>';
+  }
+  return '<?xml version="1.0" encoding="utf-8"?>\n<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">' + groupOpen + paths + '</group></vector>\n';
+}
+function writeVector(dir, name, src, color = '#000000') {
+  fs.writeFileSync(path.join(dir, name + '.xml'), vectorDrawable(src, color));
+}
+
 function png(svg, size = SIZE) {
   return new Resvg(svg, { fitTo: { mode: 'width', value: size } }).render().asPng();
 }
@@ -72,12 +98,15 @@ function writePng(dir, name, svg) {
 
 const drawableDir = path.join(ROOT, 'app/src/main/res/drawable-nodpi');
 const nightDrawableDir = path.join(ROOT, 'app/src/main/res/drawable-night-nodpi');
+const vectorDir = path.join(ROOT, 'app/src/main/res/drawable');
 fs.mkdirSync(drawableDir, { recursive: true });
 fs.mkdirSync(nightDrawableDir, { recursive: true });
+fs.mkdirSync(vectorDir, { recursive: true });
 
 // App launcher icon resources (the pack's own app icon, not an app mapping).
 writePng(drawableDir, 'ic_launcher_foreground', `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}" viewBox="0 0 ${SIZE} ${SIZE}">${glyphMarkup('mdi:mdiApps', STYLE.glyph)}</svg>`);
 writePng(nightDrawableDir, 'ic_launcher_foreground', `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}" viewBox="0 0 ${SIZE} ${SIZE}">${glyphMarkup('mdi:mdiApps', NIGHT_STYLE.glyph)}</svg>`);
+writeVector(vectorDir, 'ic_launcher_monochrome', 'mdi:mdiApps');
 const valuesDir = path.join(ROOT, 'app/src/main/res/values');
 fs.mkdirSync(valuesDir, { recursive: true });
 fs.writeFileSync(path.join(valuesDir, 'colors.xml'), `<?xml version="1.0" encoding="utf-8"?>\n<resources><color name="czr_tile">${STYLE.top}</color></resources>\n`);
@@ -86,12 +115,11 @@ fs.mkdirSync(nightValuesDir, { recursive: true });
 fs.writeFileSync(path.join(nightValuesDir, 'colors.xml'), `<?xml version="1.0" encoding="utf-8"?>\n<resources><color name="czr_tile">${NIGHT_STYLE.top}</color></resources>\n`);
 const mipmapDir = path.join(ROOT, 'app/src/main/res/mipmap-anydpi-v26');
 fs.mkdirSync(mipmapDir, { recursive: true });
-fs.writeFileSync(path.join(mipmapDir, 'ic_launcher.xml'), `<?xml version="1.0" encoding="utf-8"?>\n<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@color/czr_tile"/><foreground android:drawable="@drawable/ic_launcher_foreground"/><monochrome android:drawable="@drawable/ic_launcher_foreground"/></adaptive-icon>\n`);
+fs.writeFileSync(path.join(mipmapDir, 'ic_launcher.xml'), `<?xml version="1.0" encoding="utf-8"?>\n<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@color/czr_tile"/><foreground android:drawable="@drawable/ic_launcher_foreground"/><monochrome android:drawable="@drawable/ic_launcher_monochrome"/></adaptive-icon>\n`);
 for (const app of apps) {
   writePng(drawableDir, 'czr_' + app.name, tileSvg(app.src, STYLE));
   writePng(nightDrawableDir, 'czr_' + app.name, tileSvg(app.src, NIGHT_STYLE));
-  writePng(drawableDir, 'czr_' + app.name + '_mono', monoSvg(app.src));
-  writePng(nightDrawableDir, 'czr_' + app.name + '_mono', monoSvg(app.src));
+  writeVector(vectorDir, 'czr_' + app.name + '_mono', app.src);
 }
 
 // Three understated fallback tiles. ADW-compatible launchers can rotate these
