@@ -2141,5 +2141,33 @@
     "packages": [
       "com.utorrent.client"
     ]
+  },
+  {
+    "name": "imaterial_icons",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "com.pashapuma.imaterial.icons"
+    ]
+  },
+  {
+    "name": "cezar_iconpack",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "czr.iconpack"
+    ]
+  },
+  {
+    "name": "cezar_iconpack_lavender",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "czr.iconpack.lavender"
+    ]
+  },
+  {
+    "name": "cezar_iconpack_rose",
+    "src": "mdi:mdiApps",
+    "packages": [
+      "czr.iconpack.rose"
+    ]
   }
 ]
