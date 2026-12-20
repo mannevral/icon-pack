@@ -27,6 +27,12 @@ function glyphPath(src) {
 }
 
 function glyphMarkup(src, color) {
+  const [kind, key] = src.split(':');
+  if (kind === 'text') {
+    const value = key.replace(/[^A-Z0-9+]/g, '').slice(0, 2) || '?';
+    const fontSize = value.length > 1 ? 88 : 116;
+    return `<text x="${SIZE/2}" y="${SIZE*0.68}" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="${fontSize}" font-weight="700" letter-spacing="-5" fill="${color}">${value}</text>`;
+  }
   if (src === 'custom:umschool') {
     // Original ČEZAR redraw: a compact U monogram with a graduation cap.
     const scale = SIZE * GLYPH_BOX / 24;
@@ -53,7 +59,7 @@ function tileSvg(src, style) {
 }
 
 function monoSvg(src) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}" viewBox="0 0 ${SIZE} ${SIZE}">${glyphMarkup(src, '#FFFFFF')}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}" viewBox="0 0 ${SIZE} ${SIZE}">${glyphMarkup(src, '#000000')}</svg>`;
 }
 
 function png(svg, size = SIZE) {
@@ -143,4 +149,7 @@ for (const app of apps) drawable += `  <item drawable="czr_${app.name}"/>
 `;
 drawable += '</resources>\n';
 fs.writeFileSync(path.join(xmlDir, 'drawable.xml'), drawable);
-console.log(`Generated ${apps.length} designed icons, ${packages.size} themed package mappings, and ${apps.reduce((n,a)=>n+(a.components||[]).length,0)} ADW components.`);
+const componentCount = apps.reduce((n,a)=>n+(a.components||[]).length,0);
+const uniqueArtwork = new Set(apps.map(a=>a.src)).size;
+if (apps.some(a => !a.src || !a.name)) throw new Error('Every app entry must have a name and an artwork source.');
+console.log(`Generated ${apps.length} icon assets (${uniqueArtwork} distinct artwork sources), ${packages.size} themed package mappings, and ${componentCount} exact ADW component mappings.`);
