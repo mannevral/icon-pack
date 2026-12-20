@@ -29,7 +29,9 @@ function glyphPath(src) {
 function glyphMarkup(src, color) {
   if (src === 'custom:umschool') {
     // Original ČEZAR redraw: a compact U monogram with a graduation cap.
-    return `<g fill="none" stroke="${color}" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round">
+    const scale = SIZE * GLYPH_BOX / 24;
+    const offset = SIZE / 2 - 12 * scale;
+    return `<g transform="translate(${offset} ${offset}) scale(${scale})" fill="none" stroke="${color}" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round">
       <path d="M6.2 10.5v4.1c0 3.2 2.4 5.2 5.8 5.2s5.8-2 5.8-5.2v-4.1"/>
       <path d="M2.8 7.4 12 3l9.2 4.4L12 11.8 2.8 7.4Z" fill="${color}" stroke="none"/>
       <path d="M19.2 9.2v4.1"/>
@@ -38,7 +40,7 @@ function glyphMarkup(src, color) {
   const pathData = glyphPath(src);
   const scale = SIZE * GLYPH_BOX / 24;
   const offset = SIZE / 2 - 12 * scale;
-  return `<g transform="translate(${offset} ${offset}) scale(${scale / 24})"><path d="${pathData}" fill="${color}"/></g>`;
+  return `<g transform="translate(${offset} ${offset}) scale(${scale})"><path d="${pathData}" fill="${color}"/></g>`;
 }
 
 function tileSvg(src, style) {
