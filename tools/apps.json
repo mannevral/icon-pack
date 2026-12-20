@@ -492,7 +492,7 @@
   },
   {
     "name": "number_generator",
-    "src": "mdi:mdiCalculator",
+    "src": "mdi:mdiPhone",
     "packages": [
       "com.AksiCo.NumGen"
     ]
@@ -527,7 +527,7 @@
   },
   {
     "name": "google_docs",
-    "src": "si:siGoogle",
+    "src": "mdi:mdiFolder",
     "packages": [
       "com.google.android.apps.docs.editors.docs"
     ]
@@ -548,14 +548,14 @@
   },
   {
     "name": "durak_frigate",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.frigatestudios.durak"
     ]
   },
   {
     "name": "durak_rst",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.rstgames.durak"
     ]
@@ -681,7 +681,7 @@
   },
   {
     "name": "app_manager",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiStore",
     "packages": [
       "com.lb.app_manager"
     ]
@@ -702,7 +702,7 @@
   },
   {
     "name": "numerogram",
-    "src": "mdi:mdiPhone",
+    "src": "mdi:mdiMapMarker",
     "packages": [
       "ru.drom.numbers"
     ]
@@ -723,7 +723,7 @@
   },
   {
     "name": "google_translate",
-    "src": "si:siGoogle",
+    "src": "mdi:mdiWeb",
     "packages": [
       "com.google.android.apps.translate"
     ]
@@ -744,7 +744,7 @@
   },
   {
     "name": "poker",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.rstgames.poker"
     ]
@@ -765,7 +765,7 @@
   },
   {
     "name": "pou",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "me.pou.app"
     ]
@@ -835,7 +835,7 @@
   },
   {
     "name": "three_cats_hockey",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.edujoy.cats.hockey.elo"
     ]
@@ -856,7 +856,7 @@
   },
   {
     "name": "traffic_racer",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.sadcity.traffic.racer.russian.village"
     ]
@@ -891,7 +891,7 @@
   },
   {
     "name": "yandex_food",
-    "src": "mdi:mdiShopping",
+    "src": "mdi:mdiTaxi",
     "packages": [
       "ru.foodfox.client"
     ]
@@ -975,7 +975,7 @@
   },
   {
     "name": "arizona",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.arizona21.game"
     ]
@@ -989,35 +989,35 @@
   },
   {
     "name": "authenticator",
-    "src": "si:siGoogle",
+    "src": "mdi:mdiAccountCheck",
     "packages": [
       "com.google.android.apps.authenticator2"
     ]
   },
   {
     "name": "badland",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.frogmind.badland"
     ]
   },
   {
     "name": "bhop_pro",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.begma.bhoppro"
     ]
   },
   {
     "name": "bitmoji",
-    "src": "mdi:mdiAccountBox",
+    "src": "mdi:mdiCamera",
     "packages": [
       "com.bitstrips.imoji"
     ]
   },
   {
     "name": "block_blast",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.block.juggle"
     ]
@@ -1031,7 +1031,7 @@
   },
   {
     "name": "brawl_stars",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.supercell.brawlstars"
     ]
@@ -1094,28 +1094,28 @@
   },
   {
     "name": "counterflame",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.ScarletWork.CounterFlame"
     ]
   },
   {
     "name": "crossy_road",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.yodo1.crossyroad"
     ]
   },
   {
     "name": "cut_the_rope",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.zeptolab.ctr.ads"
     ]
   },
   {
     "name": "cut_rope_experiments",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.zeptolab.ctrexperiments.ads"
     ]
@@ -1143,7 +1143,7 @@
   },
   {
     "name": "drive_mad",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.martinmagni.drivemad"
     ]
@@ -1164,14 +1164,14 @@
   },
   {
     "name": "duet",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.kumobius.android.duet"
     ]
   },
   {
     "name": "eatventure",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.hwqgrhhjfd.idlefastfood"
     ]
@@ -1185,14 +1185,14 @@
   },
   {
     "name": "epic_plane",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.WalkTalk.FlightMaster"
     ]
   },
   {
     "name": "escape_madhouse",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.ZtepGC.EscapeFromMadhouse2"
     ]
@@ -1241,14 +1241,14 @@
   },
   {
     "name": "fancade",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.martinmagni.fancade"
     ]
   },
   {
     "name": "fc_mobile",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.ea.gp.fifamobile"
     ]
@@ -1360,7 +1360,7 @@
   },
   {
     "name": "grand_mountain",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.toppluva.grandmountain2"
     ]
@@ -1402,14 +1402,14 @@
   },
   {
     "name": "highway_overtake",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.hypermonkgames.HighwayOvertake"
     ]
   },
   {
     "name": "hit_the_island",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.funnmedia.hit_the_island"
     ]
@@ -1430,21 +1430,21 @@
   },
   {
     "name": "idle_egg_factory",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.idle.egg.factory.inc.tycoon"
     ]
   },
   {
     "name": "idle_miner",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.fluffyfairygames.idleminertycoon"
     ]
   },
   {
     "name": "idle_oil_well",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.idle.oil.well"
     ]
@@ -1598,7 +1598,7 @@
   },
   {
     "name": "mobile_legends",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.mobile.legends"
     ]
@@ -1612,7 +1612,7 @@
   },
   {
     "name": "mountain_bike",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.PixelJoy.MountainBikeXtreme"
     ]
@@ -1703,14 +1703,14 @@
   },
   {
     "name": "oneplus_store",
-    "src": "mdi:mdiShopping",
+    "src": "mdi:mdiApps",
     "packages": [
       "com.oneplus.mall"
     ]
   },
   {
     "name": "only_you_here",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "tser.omolgame.free"
     ]
@@ -1738,7 +1738,7 @@
   },
   {
     "name": "payback3",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "net.apex_designs.pb3"
     ]
@@ -1752,7 +1752,7 @@
   },
   {
     "name": "photomath",
-    "src": "mdi:mdiCalculator",
+    "src": "mdi:mdiAccountCheck",
     "packages": [
       "com.microblink.photomath"
     ]
@@ -1766,21 +1766,21 @@
   },
   {
     "name": "plague_inc",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.miniclip.plagueinc"
     ]
   },
   {
     "name": "polyfield",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.MA.Polyfield"
     ]
   },
   {
     "name": "ppsspp",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "org.ppsspp.ppsspp"
     ]
@@ -1808,28 +1808,28 @@
   },
   {
     "name": "rider",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.ketchapp.rider"
     ]
   },
   {
     "name": "robbery_bob",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.chillingo.robberybobfree.android.row"
     ]
   },
   {
     "name": "robbery_bob2",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.chillingo.robberybob2.android.gplay"
     ]
   },
   {
     "name": "roblox",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.roblox.client"
     ]
@@ -1871,21 +1871,21 @@
   },
   {
     "name": "slither",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "air.com.hypah.io.slither"
     ]
   },
   {
     "name": "smash_hit",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.mediocre.smashhit"
     ]
   },
   {
     "name": "snake_puzzle",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "puzzle.snakes.puzzle.slithereat.gaming"
     ]
@@ -1913,7 +1913,7 @@
   },
   {
     "name": "special_forces",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.ForgeGames.SpecialForcesGroup2"
     ]
@@ -1941,7 +1941,7 @@
   },
   {
     "name": "subway_surf",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.kiloo.subwaysurf"
     ]
@@ -1990,14 +1990,14 @@
   },
   {
     "name": "tomb_mask",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.playgendary.tom"
     ]
   },
   {
     "name": "true_surf",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.trueaxis.truesurf"
     ]
@@ -2011,7 +2011,7 @@
   },
   {
     "name": "vector",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.nekki.vector"
     ]
@@ -2025,7 +2025,7 @@
   },
   {
     "name": "vita_mahjong",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.vitastudio.mahjong"
     ]
@@ -2039,7 +2039,7 @@
   },
   {
     "name": "we_are_warriors",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.vjsjlqvlmp.wearewarriors"
     ]
@@ -2074,7 +2074,7 @@
   },
   {
     "name": "wild_rift",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.riotgames.league.wildrift"
     ]
@@ -2088,14 +2088,14 @@
   },
   {
     "name": "worldbox",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.mkarpenko.worldbox"
     ]
   },
   {
     "name": "wow",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.fugo.wow"
     ]
@@ -2130,7 +2130,7 @@
   },
   {
     "name": "zenless_zone_zero",
-    "src": "mdi:mdiApps",
+    "src": "mdi:mdiGamepadVariant",
     "packages": [
       "com.HoYoverse.Nap"
     ]
