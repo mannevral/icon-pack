@@ -2,7 +2,7 @@ name: Build icon pack APK
 
 on:
   push:
-    branches: [main, feature/system-themed-fallback]
+    branches: [main, feature/system-themed-fallback, feature/installed-apps-coverage]
   workflow_dispatch:
 
 permissions:
