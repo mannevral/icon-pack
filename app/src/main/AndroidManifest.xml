@@ -20,6 +20,10 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
             <intent-filter>
+                <action android:name="org.adw.ActivityStarter.THEMES"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter>
                 <action android:name="org.adw.launcher.THEMES"/>
                 <category android:name="android.intent.category.DEFAULT"/>
             </intent-filter>
