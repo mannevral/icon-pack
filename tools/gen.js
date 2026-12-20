@@ -1,5 +1,5 @@
-// Generates PNG icons (two palettes), appfilter.xml and drawable.xml.
-// Usage: node gen.js   (run inside tools/ after `npm install`)
+// Generates the ČEZAR icon pack assets and both ADW + themed-icon mappings.
+// Run: npm ci --prefix tools && node tools/gen.js
 const fs = require('fs');
 const path = require('path');
 const si = require('simple-icons');
@@ -8,85 +8,128 @@ const { Resvg } = require('@resvg/resvg-js');
 
 const ROOT = path.resolve(__dirname, '..');
 const apps = JSON.parse(fs.readFileSync(path.join(__dirname, 'apps.json'), 'utf8'));
+const SIZE = 256;
+const RADIUS = Math.round(SIZE * 0.28);
+const GLYPH_BOX = 0.66;       // larger artwork than the previous 0.54
+const FALLBACK_SCALE = 0.72;  // ADW fallback original artwork inside our rounded tile
 
-// One corner radius for every tile: 28% of the side.
-const SIZE = 256, RADIUS = Math.round(SIZE * 0.28);
-const GLYPH_BOX = 0.54; // glyph occupies 54% of the tile, margin never clips
-
-const PALETTES = {
-  lavender: { top: '#F3F1FB', bottom: '#DEDBF1', glyph: '#5C5B9C', rim: '#FFFFFF' },
-  rose:     { top: '#FCEEEC', bottom: '#F2D6D6', glyph: '#B85A6C', rim: '#FFFFFF' },
-};
+// One neutral full-colour style; themed-icon assets are separate monochrome masks.
+// The launcher/system supplies the user's actual accent colour.
+const STYLE = { top: '#F1F0F6', bottom: '#E1DFEA', glyph: '#393846', rim: '#FFFFFF' };
 
 function glyphPath(src) {
   const [kind, key] = src.split(':');
+  if (kind === 'custom' && key === 'umschool') return null;
   const lib = kind === 'si' ? si : mdi;
-  const v = lib[key];
-  if (!v) throw new Error('Unknown glyph ' + src);
-  return kind === 'si' ? v.path : v;
+  const value = lib[key];
+  if (!value) throw new Error('Unknown glyph: ' + src);
+  return kind === 'si' ? value.path : value;
 }
 
-function tileSvg(p, glyph) {
-  const s = (SIZE * GLYPH_BOX) / 24, t = SIZE / 2 - 12 * s;
-  const g = glyph
-    ? `<g transform="translate(${t} ${t}) scale(${s})"><path d="${glyph}" fill="${p.glyph}"/></g>` : '';
+function glyphMarkup(src, color) {
+  if (src === 'custom:umschool') {
+    // Original ČEZAR redraw: a compact U monogram with a graduation cap.
+    return `<g fill="none" stroke="${color}" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6.2 10.5v4.1c0 3.2 2.4 5.2 5.8 5.2s5.8-2 5.8-5.2v-4.1"/>
+      <path d="M2.8 7.4 12 3l9.2 4.4L12 11.8 2.8 7.4Z" fill="${color}" stroke="none"/>
+      <path d="M19.2 9.2v4.1"/>
+    </g>`;
+  }
+  const pathData = glyphPath(src);
+  const scale = SIZE * GLYPH_BOX / 24;
+  const offset = SIZE / 2 - 12 * scale;
+  return `<g transform="translate(${offset} ${offset}) scale(${scale / 24})"><path d="${pathData}" fill="${color}"/></g>`;
+}
+
+function tileSvg(src, style) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}" viewBox="0 0 ${SIZE} ${SIZE}">
-<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.top}"/><stop offset="1" stop-color="${p.bottom}"/></linearGradient></defs>
-<rect width="${SIZE}" height="${SIZE}" rx="${RADIUS}" fill="url(#g)"/>
-<rect x="1.5" y="1.5" width="${SIZE - 3}" height="${SIZE - 3}" rx="${RADIUS - 1.5}" fill="none" stroke="${p.rim}" stroke-opacity="0.6" stroke-width="3"/>
-${g}</svg>`;
-}
-const maskSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}" viewBox="0 0 ${SIZE} ${SIZE}"><rect width="${SIZE}" height="${SIZE}" rx="${RADIUS}" fill="#FFFFFF"/></svg>`;
-const uponSvg = (p) => `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}" viewBox="0 0 ${SIZE} ${SIZE}"><rect x="1.5" y="1.5" width="${SIZE - 3}" height="${SIZE - 3}" rx="${RADIUS - 1.5}" fill="none" stroke="${p.rim}" stroke-opacity="0.6" stroke-width="3"/></svg>`;
-
-const png = (svg, size = SIZE) =>
-  new Resvg(svg, { fitTo: { mode: 'width', value: size } }).render().asPng();
-
-for (const [flavor, p] of Object.entries(PALETTES)) {
-  const dir = path.join(ROOT, 'app/src', flavor, 'res/drawable-nodpi');
-  fs.mkdirSync(dir, { recursive: true });
-  for (const a of apps) fs.writeFileSync(path.join(dir, `czr_${a.name}.png`), png(tileSvg(p, glyphPath(a.src))));
-  fs.writeFileSync(path.join(dir, 'czr_iconback.png'), png(tileSvg(p, null)));
-  fs.writeFileSync(path.join(dir, 'czr_iconmask.png'), png(maskSvg));
-  fs.writeFileSync(path.join(dir, 'czr_iconupon.png'), png(uponSvg(p)));
-  // Adaptive launcher icon foreground (432px, glyph inside the 66% safe zone).
-  const fg = `<svg xmlns="http://www.w3.org/2000/svg" width="432" height="432" viewBox="0 0 432 432"><g transform="translate(${216 - 12 * 9} ${216 - 12 * 9}) scale(9)"><path d="${glyphPath('mdi:mdiApps')}" fill="${p.glyph}"/></g></svg>`;
-  fs.writeFileSync(path.join(dir, 'ic_launcher_foreground.png'), png(fg, 432));
-  fs.mkdirSync(path.join(ROOT, 'app/src', flavor, 'res/values'), { recursive: true });
-  fs.writeFileSync(path.join(ROOT, 'app/src', flavor, 'res/values/colors.xml'),
-`<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <color name="czr_tile">${p.top}</color>
-    <color name="czr_glyph">${p.glyph}</color>
-</resources>
-`);
+  <defs><linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${style.top}"/><stop offset="1" stop-color="${style.bottom}"/></linearGradient></defs>
+  <rect width="${SIZE}" height="${SIZE}" rx="${RADIUS}" fill="url(#tile)"/>
+  <rect x="1.5" y="1.5" width="${SIZE-3}" height="${SIZE-3}" rx="${RADIUS-1.5}" fill="none" stroke="${style.rim}" stroke-opacity=".62" stroke-width="3"/>
+  ${glyphMarkup(src, style.glyph)}
+  </svg>`;
 }
 
-// appfilter.xml (ADW/Nova/Lawnchair format) — shared by both flavors.
-const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-let af = `<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <!-- Fallback for apps without a dedicated icon: launcher draws the original
-         icon scaled onto the rounded tile, clipped by the mask. -->
-    <iconback img1="czr_iconback" />
-    <iconmask img1="czr_iconmask" />
-    <iconupon img1="czr_iconupon" />
-    <scale factor="0.62" />
+function monoSvg(src) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}" viewBox="0 0 ${SIZE} ${SIZE}">${glyphMarkup(src, '#FFFFFF')}</svg>`;
+}
 
+function png(svg, size = SIZE) {
+  return new Resvg(svg, { fitTo: { mode: 'width', value: size } }).render().asPng();
+}
+function writePng(dir, name, svg) {
+  fs.writeFileSync(path.join(dir, name + '.png'), png(svg));
+}
+
+const drawableDir = path.join(ROOT, 'app/src/main/res/drawable-nodpi');
+fs.mkdirSync(drawableDir, { recursive: true });
+for (const app of apps) {
+  writePng(drawableDir, 'czr_' + app.name, tileSvg(app.src, STYLE));
+  writePng(drawableDir, 'czr_' + app.name + '_mono', monoSvg(app.src));
+}
+
+// Three understated fallback tiles. ADW-compatible launchers can rotate these
+// behind unsupported originals; OxygenOS/ColorOS can use their native auto-theme fallback.
+for (const [i, colors] of [
+  ['1', ['#F1F0F6', '#E1DFEA']],
+  ['2', ['#ECEBF2', '#DCD9E7']],
+  ['3', ['#F4F2F7', '#E6E2EC']]
+]) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}" viewBox="0 0 ${SIZE} ${SIZE}">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${colors[0]}"/><stop offset="1" stop-color="${colors[1]}"/></linearGradient></defs>
+    <rect width="${SIZE}" height="${SIZE}" rx="${RADIUS}" fill="url(#g)"/>
+    <rect x="1.5" y="1.5" width="${SIZE-3}" height="${SIZE-3}" rx="${RADIUS-1.5}" fill="none" stroke="#FFFFFF" stroke-opacity=".62" stroke-width="3"/>
+  </svg>`;
+  writePng(drawableDir, 'czr_iconback_' + i, svg);
+}
+writePng(drawableDir, 'czr_iconmask', `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}"><rect width="${SIZE}" height="${SIZE}" rx="${RADIUS}" fill="#FFFFFF"/></svg>`);
+writePng(drawableDir, 'czr_iconupon', `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}"><rect x="1.5" y="1.5" width="${SIZE-3}" height="${SIZE-3}" rx="${RADIUS-1.5}" fill="none" stroke="#FFFFFF" stroke-opacity=".62" stroke-width="3"/></svg>`);
+
+// Standard ADW/Nova mappings for apps with a known launcher component.
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+let appfilter = `<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <iconback img1="czr_iconback_1" img2="czr_iconback_2" img3="czr_iconback_3"/>
+  <iconmask img1="czr_iconmask"/>
+  <iconupon img1="czr_iconupon"/>
+  <scale factor="${FALLBACK_SCALE}"/>
 `;
-for (const a of apps) for (const c of a.components)
-  af += `    <item component="ComponentInfo{${esc(c)}}" drawable="czr_${a.name}" />\n`;
-af += '</resources>\n';
+for (const app of apps) {
+  for (const component of (app.components || [])) {
+    appfilter += `  <item component="ComponentInfo{${esc(component)}}" drawable="czr_${app.name}"/>
+`;
+  }
+}
+appfilter += '</resources>\n';
+
+// Themed icon mapping: monochrome alpha masks are tinted by a compatible launcher
+// using the user's wallpaper/system palette. Package mapping also covers aliases.
+const packages = new Map();
+for (const app of apps) {
+  const inferred = (app.components || []).map(c => c.split('/')[0]);
+  for (const pkg of [...(app.packages || []), ...inferred]) {
+    if (pkg && !packages.has(pkg)) packages.set(pkg, app.name);
+  }
+}
+let themed = `<?xml version="1.0" encoding="utf-8"?>
+<icons>
+`;
+for (const [pkg, name] of packages) themed += `  <icon package="${esc(pkg)}" drawable="@drawable/czr_${name}_mono"/>
+`;
+themed += '</icons>\n';
+
 const xmlDir = path.join(ROOT, 'app/src/main/res/xml');
 fs.mkdirSync(xmlDir, { recursive: true });
-fs.writeFileSync(path.join(xmlDir, 'appfilter.xml'), af);
+fs.writeFileSync(path.join(xmlDir, 'appfilter.xml'), appfilter);
+fs.writeFileSync(path.join(xmlDir, 'grayscale_icon_map.xml'), themed);
 
-let dr = `<?xml version="1.0" encoding="utf-8"?>
+let drawable = `<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <version>1</version>
-    <category title="All" />
+  <version>2</version>
+  <category title="ČEZAR"/>
 `;
-for (const a of apps) dr += `    <item drawable="czr_${a.name}" />\n`;
-dr += '</resources>\n';
-fs.writeFileSync(path.join(xmlDir, 'drawable.xml'), dr);
-console.log(`apps: ${apps.length}, components: ${apps.reduce((n, a) => n + a.components.length, 0)}`);
+for (const app of apps) drawable += `  <item drawable="czr_${app.name}"/>
+`;
+drawable += '</resources>\n';
+fs.writeFileSync(path.join(xmlDir, 'drawable.xml'), drawable);
+console.log(`Generated ${apps.length} designed icons, ${packages.size} themed package mappings, and ${apps.reduce((n,a)=>n+(a.components||[]).length,0)} ADW components.`);
