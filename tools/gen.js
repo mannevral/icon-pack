@@ -16,6 +16,7 @@ const FALLBACK_SCALE = 0.72;  // ADW fallback original artwork inside our rounde
 // One neutral full-colour style; themed-icon assets are separate monochrome masks.
 // The launcher/system supplies the user's actual accent colour.
 const STYLE = { top: '#F1F0F6', bottom: '#E1DFEA', glyph: '#393846', rim: '#FFFFFF' };
+const NIGHT_STYLE = { top: '#292832', bottom: '#191820', glyph: '#F4F2FA', rim: '#FFFFFF' };
 
 function glyphPath(src) {
   const [kind, key] = src.split(':');
@@ -70,19 +71,27 @@ function writePng(dir, name, svg) {
 }
 
 const drawableDir = path.join(ROOT, 'app/src/main/res/drawable-nodpi');
+const nightDrawableDir = path.join(ROOT, 'app/src/main/res/drawable-night-nodpi');
 fs.mkdirSync(drawableDir, { recursive: true });
+fs.mkdirSync(nightDrawableDir, { recursive: true });
 
 // App launcher icon resources (the pack's own app icon, not an app mapping).
 writePng(drawableDir, 'ic_launcher_foreground', `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}" viewBox="0 0 ${SIZE} ${SIZE}">${glyphMarkup('mdi:mdiApps', STYLE.glyph)}</svg>`);
+writePng(nightDrawableDir, 'ic_launcher_foreground', `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}" viewBox="0 0 ${SIZE} ${SIZE}">${glyphMarkup('mdi:mdiApps', NIGHT_STYLE.glyph)}</svg>`);
 const valuesDir = path.join(ROOT, 'app/src/main/res/values');
 fs.mkdirSync(valuesDir, { recursive: true });
 fs.writeFileSync(path.join(valuesDir, 'colors.xml'), `<?xml version="1.0" encoding="utf-8"?>\n<resources><color name="czr_tile">${STYLE.top}</color></resources>\n`);
+const nightValuesDir = path.join(ROOT, 'app/src/main/res/values-night');
+fs.mkdirSync(nightValuesDir, { recursive: true });
+fs.writeFileSync(path.join(nightValuesDir, 'colors.xml'), `<?xml version="1.0" encoding="utf-8"?>\n<resources><color name="czr_tile">${NIGHT_STYLE.top}</color></resources>\n`);
 const mipmapDir = path.join(ROOT, 'app/src/main/res/mipmap-anydpi-v26');
 fs.mkdirSync(mipmapDir, { recursive: true });
 fs.writeFileSync(path.join(mipmapDir, 'ic_launcher.xml'), `<?xml version="1.0" encoding="utf-8"?>\n<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@color/czr_tile"/><foreground android:drawable="@drawable/ic_launcher_foreground"/><monochrome android:drawable="@drawable/ic_launcher_foreground"/></adaptive-icon>\n`);
 for (const app of apps) {
   writePng(drawableDir, 'czr_' + app.name, tileSvg(app.src, STYLE));
+  writePng(nightDrawableDir, 'czr_' + app.name, tileSvg(app.src, NIGHT_STYLE));
   writePng(drawableDir, 'czr_' + app.name + '_mono', monoSvg(app.src));
+  writePng(nightDrawableDir, 'czr_' + app.name + '_mono', monoSvg(app.src));
 }
 
 // Three understated fallback tiles. ADW-compatible launchers can rotate these
@@ -98,9 +107,13 @@ for (const [i, colors] of [
     <rect x="1.5" y="1.5" width="${SIZE-3}" height="${SIZE-3}" rx="${RADIUS-1.5}" fill="none" stroke="#FFFFFF" stroke-opacity=".62" stroke-width="3"/>
   </svg>`;
   writePng(drawableDir, 'czr_iconback_' + i, svg);
+  const nightSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}" viewBox="0 0 ${SIZE} ${SIZE}"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#292832"/><stop offset="1" stop-color="#191820"/></linearGradient></defs><rect width="${SIZE}" height="${SIZE}" rx="${RADIUS}" fill="url(#g)"/><rect x="1.5" y="1.5" width="${SIZE-3}" height="${SIZE-3}" rx="${RADIUS-1.5}" fill="none" stroke="#FFFFFF" stroke-opacity=".16" stroke-width="3"/></svg>`;
+  writePng(nightDrawableDir, 'czr_iconback_' + i, nightSvg);
 }
 writePng(drawableDir, 'czr_iconmask', `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}"><rect width="${SIZE}" height="${SIZE}" rx="${RADIUS}" fill="#FFFFFF"/></svg>`);
 writePng(drawableDir, 'czr_iconupon', `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}"><rect x="1.5" y="1.5" width="${SIZE-3}" height="${SIZE-3}" rx="${RADIUS-1.5}" fill="none" stroke="#FFFFFF" stroke-opacity=".62" stroke-width="3"/></svg>`);
+writePng(nightDrawableDir, 'czr_iconmask', `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}"><rect width="${SIZE}" height="${SIZE}" rx="${RADIUS}" fill="#FFFFFF"/></svg>`);
+writePng(nightDrawableDir, 'czr_iconupon', `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}"><rect x="1.5" y="1.5" width="${SIZE-3}" height="${SIZE-3}" rx="${RADIUS-1.5}" fill="none" stroke="#FFFFFF" stroke-opacity=".16" stroke-width="3"/></svg>`);
 
 // Standard ADW/Nova mappings for apps with a known launcher component.
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
