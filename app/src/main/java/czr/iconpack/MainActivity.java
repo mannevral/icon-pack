@@ -116,11 +116,10 @@ public class MainActivity extends Activity {
             }
             total++;
             String component = pkg + "/" + ri.activityInfo.name;
-            if (filter.components.contains(component) || filter.packages.contains(pkg)) {
+            if (filter.components.contains(component)) {
                 covered++;
             } else {
-                missing.add("<!-- " + ri.loadLabel(pm) + " -->\n<item component=\"ComponentInfo{"
-                        + component + "}\" drawable=\"\" />");
+                missing.add(component);
             }
         }
         final int fTotal = total;
