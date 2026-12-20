@@ -2,7 +2,7 @@ name: Build icon pack APK
 
 on:
   push:
-    branches: [main]
+    branches: [main, feature/system-themed-fallback]
   workflow_dispatch:
 
 permissions:
@@ -14,16 +14,21 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
       - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-
-      # GitHub-hosted Ubuntu runners already include Android command-line tools.
-      # Install SDK components directly: setup-android@v3 currently attempts to
-      # install the removed legacy "tools" package and aborts before Gradle runs.
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: tools/package-lock.json
+      - name: Generate icon assets
+        run: |
+          npm ci --prefix tools
+          node tools/gen.js
       - name: Set up Android SDK
         run: |
           echo "ANDROID_HOME=${ANDROID_HOME:-/usr/local/lib/android/sdk}" >> "$GITHUB_ENV"
@@ -33,19 +38,16 @@ jobs:
             "platform-tools" \
             "platforms;android-36" \
             "build-tools;36.0.0"
-
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.14.3
-
-      - name: Build both palettes
+      - name: Build APK
         run: gradle --no-daemon assembleRelease
-
-      - name: Upload APKs
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: czr-icon-pack
-          path: app/build/outputs/apk/*/release/*.apk
+          name: cezar-icon-pack
+          path: app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 14
