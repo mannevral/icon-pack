@@ -5,9 +5,9 @@
     <string name="preview_title">Иконки пака</string>
     <string name="coverage_title">Покрытие на этом устройстве</string>
     <string name="coverage_loading">Считаю установленные приложения…</string>
-    <string name="coverage_fmt">Приложений с лаунчера: %1$d\nГотовая иконка в паке: %2$d\nБез отдельного рисунка: %3$d</string>
-    <string name="uncovered_hint">Для приложений без отдельного рисунка используется системная тематизация, если её поддерживает лаунчер. ADW-совместимый fallback сохраняет оригинальный логотип на скруглённой плитке.</string>
-    <string name="copy_uncovered">Скопировать список приложений без иконки</string>
+    <string name="coverage_fmt">Приложений с лаунчера: %1$d\nТочное сопоставление с иконкой: %2$d\nБез сопоставления: %3$d</string>
+    <string name="uncovered_hint">Покрытие считается только по точным компонентам package/activity. Наличие package name в тематической карте само по себе не считается готовой иконкой. Скопируй список компонентов и пришли его, чтобы добавить точные сопоставления в следующую сборку.</string>
+    <string name="copy_uncovered">Скопировать компоненты без сопоставления</string>
     <string name="copied">Список скопирован: %1$d шт.</string>
     <string name="nothing_to_copy">Все приложения уже покрыты</string>
     <string name="apply_title">Как применить</string>
