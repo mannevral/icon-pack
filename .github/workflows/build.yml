@@ -90,6 +90,14 @@ jobs:
           lawn_drawables=$(grep -c 'drawable="lawn_' /tmp/cezar-drawable.xml || true)
           test "$lawn_mappings" -ge 20000 || { echo "APK has only $lawn_mappings Lawnicons mappings"; exit 1; }
           test "$lawn_drawables" -ge 10000 || { echo "APK has only $lawn_drawables Lawnicons catalog entries"; exit 1; }
+          unzip -p "$APK" assets/appfilter.xml > /tmp/cezar-appfilter.xml
+          unzip -p "$APK" assets/drawable.xml > /tmp/cezar-drawable.xml
+          bad_components=$(grep -c 'component="ComponentInfo{ComponentInfo{' /tmp/cezar-appfilter.xml || true)
+          test "$bad_components" -eq 0 || { echo "APK contains $bad_components malformed double-wrapped components"; exit 1; }
+          lawn_mappings=$(grep -c 'drawable="lawn_' /tmp/cezar-appfilter.xml || true)
+          lawn_drawables=$(grep -c 'drawable="lawn_' /tmp/cezar-drawable.xml || true)
+          test "$lawn_mappings" -ge 20000 || { echo "APK has only $lawn_mappings Lawnicons mappings"; exit 1; }
+          test "$lawn_drawables" -ge 10000 || { echo "APK has only $lawn_drawables Lawnicons catalog entries"; exit 1; }
           grep -q 'org.adw.ActivityStarter.THEMES' app/src/main/AndroidManifest.xml
           echo "Verified packaged Lawnicons drawable resources: $full_vectors"
           echo "Verified packaged monochrome Lawnicons resources: $mono_vectors"
