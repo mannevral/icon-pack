@@ -50,6 +50,7 @@ tasks.register("generateLawniconsMonochromeVectors") {
         entries.each { entry ->
             def source = new File(inputDir, entry.resource + ".svg")
             def temp = new File(outputDir, entry.resource + "_source.xml")
+            def foreground = new File(outputDir, entry.resource + "_foreground.xml")
             def mono = new File(outputDir, entry.resource + "_mono.xml")
             def full = new File(outputDir, entry.resource + ".xml")
             try {
@@ -61,20 +62,30 @@ tasks.register("generateLawniconsMonochromeVectors") {
                 if (!wm.find() || !hm.find()) throw new GradleException("Vector viewport not found")
                 def w = wm.group(1).toBigDecimal()
                 def h = hm.group(1).toBigDecimal()
-                def radius = Math.min(w, h) * 0.28
-                def bg = "M " + radius + ",0 H " + (w-radius) + " A " + radius + "," + radius + " 0 0 1 " + w + "," + radius + " V " + (h-radius) + " A " + radius + "," + radius + " 0 0 1 " + (w-radius) + "," + h + " H " + radius + " A " + radius + "," + radius + " 0 0 1 0," + (h-radius) + " V " + radius + " A " + radius + "," + radius + " 0 0 1 " + radius + ",0 Z"
                 def themed = xml.replaceAll(/android:fillColor="(?!#00000000)[^"]+"/, 'android:fillColor="@color/czr_glyph"')
                 themed = themed.replaceAll(/android:strokeColor="(?!#00000000)[^"]+"/, 'android:strokeColor="@color/czr_glyph"')
-                def scale = 0.54
+                def scale = 0.70
                 def tx = (w * (1-scale)) / 2
                 def ty = (h * (1-scale)) / 2
                 def group = '<group android:scaleX="' + scale + '" android:scaleY="' + scale + '" android:translateX="' + tx + '" android:translateY="' + ty + '">'
-                def monoXml = themed.replaceFirst(/<vector[^>]*>/) { root -> root + '\n    ' + group }
-                monoXml = monoXml.replaceFirst(/<\/vector>/, '</group>\n</vector>')
-                mono.setText(monoXml, "UTF-8")
-                def fullXml = themed.replaceFirst(/<vector[^>]*>/) { root -> root + '\n    <path android:fillColor="@color/czr_tile" android:pathData="' + bg + '" />\n    ' + group }
-                fullXml = fullXml.replaceFirst(/<\/vector>/, '</group>\n</vector>')
-                full.setText(fullXml, "UTF-8")
+                def foregroundXml = themed.replaceFirst(/<vector[^>]*>/) { root -> root + '\n    ' + group }
+                foregroundXml = foregroundXml.replaceFirst(/<\\/vector>/, '</group>\\n</vector>')
+                foreground.setText(foregroundXml, "UTF-8")
+                mono.setText(foregroundXml, "UTF-8")
+
+                // Android adaptive icon with an independent monochrome layer.
+                def adaptiveXml = '''<?xml version="1.0" encoding="utf-8"?>
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/czr_tile" />
+    <foreground>
+        <inset android:drawable="@drawable/''' + entry.resource + '''_foreground" android:inset="23%" />
+    </foreground>
+    <monochrome>
+        <inset android:drawable="@drawable/''' + entry.resource + '''_foreground" android:inset="23%" />
+    </monochrome>
+</adaptive-icon>
+'''
+                full.setText(adaptiveXml, "UTF-8")
                 converted.add(entry.resource)
             } catch (Throwable e) {
                 temp.delete()
@@ -91,7 +102,7 @@ tasks.register("generateLawniconsMonochromeVectors") {
             def f = file("$projectDir/src/main/res/xml/" + name)
             def xml = f.getText("UTF-8")
             xml = xml.replaceAll(/<item[^>]*drawable="([^"]+)"[^>]*\/>/) { full, res ->
-                def base = res.endsWith("_mono") ? res.substring(0, res.length()-5) : res
+                def base = res.endsWith("_mono") ? res.substring(0, res.length()-5) : (res.endsWith("_foreground") ? res.substring(0, res.length()-11) : res)
                 ((base.startsWith("lawn_") || base.startsWith("custom_")) && !keep.contains(base)) ? "" : full
             }
             f.setText(xml, "UTF-8")
