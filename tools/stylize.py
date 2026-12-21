@@ -26,11 +26,14 @@ for archive in sorted(IN.glob('*.zip')):
                 im=Image.open(BytesIO(z.read(icon))).convert('RGBA')
                 im.thumbnail((88,88),Image.Resampling.LANCZOS)
                 alpha=im.getchannel('A')
-                corner=im.getpixel((0,0))[:3]
-                bg=Image.new('RGB',im.size,corner)
-                delta=ImageChops.difference(im.convert('RGB'),bg).convert('L')
-                foreground=delta.point(lambda value: 0 if value<28 else 255)
-                alpha=ImageChops.multiply(alpha,foreground)
+                corner=im.getpixel((0,0))
+                # Transparent source backgrounds already have a correct alpha mask;
+                # only remove a sampled background when the corner is opaque.
+                if corner[3] > 0:
+                    bg=Image.new('RGB',im.size,corner[:3])
+                    delta=ImageChops.difference(im.convert('RGB'),bg).convert('L')
+                    foreground=delta.point(lambda value: 0 if value<28 else 255)
+                    alpha=ImageChops.multiply(alpha,foreground)
                 glyph=Image.new('RGBA',im.size,(255,255,255,0))
                 glyph.putalpha(alpha)
                 canvas=Image.new('RGBA',(128,128),(0,0,0,0))
