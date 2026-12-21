@@ -89,6 +89,7 @@ tasks.register("generateLawniconsMonochromeVectors") {
                 converted.add(entry.resource)
             } catch (Throwable e) {
                 temp.delete()
+                foreground.delete()
                 mono.delete()
                 full.delete()
                 failed.add(entry.resource)
@@ -112,7 +113,7 @@ tasks.register("generateLawniconsMonochromeVectors") {
         if (map.exists()) {
             def xml = map.getText("UTF-8")
             xml = xml.replaceAll(/<icon[^>]*drawable="@drawable\/([^"]+)"[^>]*\/>/) { full, res ->
-                def base = res.endsWith("_mono") ? res.substring(0, res.length()-5) : res
+                def base = res.endsWith("_mono") ? res.substring(0, res.length()-5) : (res.endsWith("_foreground") ? res.substring(0, res.length()-11) : res)
                 keep.contains(base) ? full : ""
             }
             map.setText(xml, "UTF-8")
