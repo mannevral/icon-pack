@@ -75,4 +75,13 @@ drawableXml+='</resources>\n';
 fs.writeFileSync(path.join(ROOT,'app/src/main/res/xml/drawable.xml'),drawableXml);
 fs.mkdirSync(path.join(ROOT,'app/src/main/assets'),{recursive:true});
 fs.copyFileSync(path.join(UP,'LICENSE'),path.join(ROOT,'app/src/main/assets/lawnicons-LICENSE.txt'));
+const vectorInput=path.join(ROOT,'app/build/generated/lawnicons-svg-input');
+fs.mkdirSync(vectorInput,{recursive:true});
+const vectorEntries=[];
+for(const [resource,filename] of byResource){
+  if(!successful.has(resource)) continue;
+  fs.copyFileSync(path.join(SVG,filename+'.svg'),path.join(vectorInput,resource+'.svg'));
+  vectorEntries.push({resource});
+}
+fs.writeFileSync(path.join(__dirname,'lawnicons-vector-map.json'),JSON.stringify(vectorEntries));
 console.log('Lawnicons SVGs converted='+byResource.size+' successful='+successful.size+' skipped='+failed+' mapped components='+mappings.size);
