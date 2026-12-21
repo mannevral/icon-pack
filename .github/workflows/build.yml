@@ -78,7 +78,7 @@ jobs:
           echo "Verified packaged Lawnicons drawable resources: $full_vectors"
           echo "Verified packaged monochrome Lawnicons resources: $mono_vectors"
           echo "Packaged XML files:"
-          unzip -Z1 "$APK" | grep -E '^res/xml/.*\\.xml$' || true
+          unzip -Z1 "$APK" | grep -E '^res/xml/.*\.xml$' || true
           echo "APK verification passed."
       - name: Upload APK
         uses: actions/upload-artifact@v4
