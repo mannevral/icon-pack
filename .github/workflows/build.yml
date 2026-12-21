@@ -1,51 +1,58 @@
 name: Build icon pack APK
-
 on:
   push:
-    branches: [main, feature/system-themed-fallback, feature/installed-apps-coverage]
+    branches: [main, feature/system-themed-fallback, feature/installed-apps-coverage, feature/lawnicons-export-stylize]
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Set up Java 17
-        uses: actions/setup-java@v4
+      - uses: actions/checkout@v4
+        name: Checkout ČEZAR
+      - uses: actions/checkout@v4
+        name: Checkout pinned Lawnicons source
+        with:
+          repository: LawnchairLauncher/lawnicons
+          ref: af9bad4653dd6f0669289beedbd3876d73f9f3c8
+          path: tools/lawnicons
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r tools/requirements.txt
+        name: Install image processing dependency
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-      - name: Set up Node
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: '20'
           cache: npm
           cache-dependency-path: tools/package-lock.json
-      - name: Generate icon assets
+      - name: Generate and import icons
         run: |
           npm ci --prefix tools
+          python tools/stylize.py
           node tools/gen.js
+          node tools/import-lawnicons.js
       - name: Set up Android SDK
         run: |
           echo "ANDROID_HOME=${ANDROID_HOME:-/usr/local/lib/android/sdk}" >> "$GITHUB_ENV"
           echo "${ANDROID_HOME:-/usr/local/lib/android/sdk}/platform-tools" >> "$GITHUB_PATH"
           yes | "${ANDROID_HOME:-/usr/local/lib/android/sdk}/cmdline-tools/latest/bin/sdkmanager" --licenses
-          "${ANDROID_HOME:-/usr/local/lib/android/sdk}/cmdline-tools/latest/bin/sdkmanager" --install \
-            "platform-tools" \
-            "platforms;android-36" \
-            "build-tools;36.0.0"
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+          "${ANDROID_HOME:-/usr/local/lib/android/sdk}/cmdline-tools/latest/bin/sdkmanager" --install "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+      - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.14.3
-      - name: Build APK
+      - name: Build APKs
         run: gradle --no-daemon assembleRelease
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
+      - name: Verify APK outputs
+        run: |
+          test -s app/build/outputs/apk/lavender/release/app-lavender-release.apk
+          test -s app/build/outputs/apk/rose/release/app-rose-release.apk
+      - uses: actions/upload-artifact@v4
         with:
           name: cezar-icon-pack
           path: app/build/outputs/apk/*/release/*.apk
