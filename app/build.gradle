@@ -38,3 +38,74 @@ android {
         abortOnError false
     }
 }
+
+
+// The pack uses compact PNGs for regular launcher previews and generated VectorDrawables
+// for the monochrome/themed-icon map. Svg2Vector is shipped with the Android Gradle Plugin.
+android.sourceSets.main.res.srcDir("$buildDir/generated/lawnicons/res")
+
+tasks.register("generateLawniconsMonochromeVectors") {
+    def inputDir = file("$buildDir/generated/lawnicons-svg-input")
+    def outputDir = file("$buildDir/generated/lawnicons/res/drawable")
+    inputs.dir(inputDir)
+    outputs.dir(outputDir)
+    doLast {
+        def mapFile = file("$rootDir/tools/lawnicons-vector-map.json")
+        if (!mapFile.exists()) {
+            logger.lifecycle("No Lawnicons SVG map; skipping vector generation")
+            return
+        }
+        def entries = new groovy.json.JsonSlurper().parse(mapFile)
+        def converter
+        try {
+            converter = Class.forName(
+                "com.android.ide.common.vectordrawable.Svg2Vector",
+                true,
+                this.class.classLoader
+            )
+        } catch (Throwable ignored) {
+            logger.warn("Android Svg2Vector converter unavailable; keeping monochrome PNG mappings")
+            return
+        }
+        def parse = converter.methods.find {
+            it.name == "parseSvgToXml" && it.parameterCount == 2
+        }
+        if (parse == null) {
+            logger.warn("Svg2Vector API signature not found; keeping monochrome PNG mappings")
+            return
+        }
+        outputDir.mkdirs()
+        def converted = []
+        entries.each { entry ->
+            def source = new File(inputDir, entry.resource + ".svg")
+            def target = new File(outputDir, entry.resource + "_mono.xml")
+            try {
+                target.withOutputStream { stream ->
+                    parse.invoke(null, source.toPath(), stream)
+                }
+                def vectorXml = target.getText("UTF-8")
+                vectorXml = vectorXml.replaceAll(
+                    /android:(fillColor|strokeColor)="(?!#00000000)[^"]*"/,
+                    'android:$1="#FFFFFFFF"'
+                )
+                target.setText(vectorXml, "UTF-8")
+                converted.add(entry.resource)
+            } catch (Throwable error) {
+                target.delete()
+                logger.warn("Could not vectorize " + entry.resource + ": " + error.message)
+            }
+        }
+        def iconMap = file("$projectDir/src/main/res/xml/grayscale_icon_map.xml")
+        if (iconMap.exists()) {
+            def xml = iconMap.getText("UTF-8")
+            converted.each { resource ->
+                xml = xml.replace('@drawable/' + resource + '"', '@drawable/' + resource + '_mono"')
+            }
+            iconMap.setText(xml, "UTF-8")
+        }
+        logger.lifecycle("Lawnicons monochrome VectorDrawables generated: " + converted.size())
+    }
+}
+tasks.named("preBuild").configure {
+    dependsOn(tasks.named("generateLawniconsMonochromeVectors"))
+}
