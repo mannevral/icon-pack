@@ -42,7 +42,7 @@ tasks.register("generateLawniconsMonochromeVectors") {
     def themed=xml.replaceAll(/android:fillColor="(?!#00000000)[^"]+"/,'android:fillColor="@color/czr_glyph"')
     themed=themed.replaceAll(/android:strokeColor="(?!#00000000)[^"]+"/,'android:strokeColor="@color/czr_glyph"')
     mono.setText(themed,"UTF-8")
-    def tiled=themed.replaceFirst(/<vector[^>]*>/){root->root+"\n    <path android:fillColor=\\"@color/czr_tile\\" android:pathData=\\""+bg+"\\" />"}
+    def tiled=themed.replaceFirst(/<vector[^>]*>/){root->root+'\n    <path android:fillColor="@color/czr_tile" android:pathData="'+bg+'" />'}
     full.setText(tiled,"UTF-8")
     converted.add(entry.resource)
    }catch(Throwable e){temp.delete();mono.delete();full.delete();failed.add(entry.resource);logger.warn("SVG vector conversion failed for "+entry.resource+": "+e.message)}
