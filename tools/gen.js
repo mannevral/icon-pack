@@ -46,9 +46,6 @@ for (const [flavor, p] of Object.entries(PALETTES)) {
   const dir = path.join(ROOT, 'app/src', flavor, 'res/drawable-nodpi');
   fs.mkdirSync(dir, { recursive: true });
   for (const a of apps) fs.writeFileSync(path.join(dir, `czr_${a.name}.png`), png(tileSvg(p, glyphPath(a.src))));
-  fs.writeFileSync(path.join(dir, 'czr_iconback.png'), png(tileSvg(p, null)));
-  fs.writeFileSync(path.join(dir, 'czr_iconmask.png'), png(maskSvg));
-  fs.writeFileSync(path.join(dir, 'czr_iconupon.png'), png(uponSvg(p)));
   // Adaptive launcher icon foreground (432px, glyph inside the 66% safe zone).
   const fg = `<svg xmlns="http://www.w3.org/2000/svg" width="432" height="432" viewBox="0 0 432 432"><g transform="translate(${216 - 12 * 9} ${216 - 12 * 9}) scale(9)"><path d="${glyphPath('mdi:mdiApps')}" fill="${p.glyph}"/></g></svg>`;
   fs.writeFileSync(path.join(dir, 'ic_launcher_foreground.png'), png(fg, 432));
@@ -68,11 +65,6 @@ let af = `<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Fallback for apps without a dedicated icon: launcher draws the original
          icon scaled onto the rounded tile, clipped by the mask. -->
-    <iconback img1="czr_iconback" />
-    <iconmask img1="czr_iconmask" />
-    <iconupon img1="czr_iconupon" />
-    <scale factor="0.62" />
-
 `;
 for (const a of apps) for (const c of a.components)
   af += `    <item component="ComponentInfo{${esc(c)}}" drawable="czr_${a.name}" />\n`;
