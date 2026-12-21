@@ -71,10 +71,10 @@ jobs:
           test -s "$APK"
           "$AAPT" dump badging "$APK" | grep -q "package: name='czr.iconpack'"
           "$AAPT" dump resources "$APK" > /tmp/cezar-resources.txt
-          full_vectors=$(grep -c 'czr.iconpack:drawable/lawn_' /tmp/cezar-resources.txt || true)
-          mono_vectors=$(grep -c 'czr.iconpack:drawable/lawn_.*_mono' /tmp/cezar-resources.txt || true)
-          test "$full_vectors" -ge 10000 || { echo "Only $full_vectors Lawnicons drawable resources packaged"; exit 1; }
-          test "$mono_vectors" -ge 10000 || { echo "Only $mono_vectors monochrome Lawnicons resources packaged"; exit 1; }
+          foreground_vectors=$(grep -c 'czr.iconpack:drawable/lawn_.*_foreground' /tmp/cezar-resources.txt || true)
+          adaptive_vectors=$(grep -c 'czr.iconpack:drawable/lawn_' /tmp/cezar-resources.txt || true)
+          test "$foreground_vectors" -ge 10000 || { echo "Only $foreground_vectors Lawnicons foreground vectors packaged"; exit 1; }
+          test "$adaptive_vectors" -ge 20000 || { echo "Only $adaptive_vectors Lawnicons drawable resources packaged"; exit 1; }
           grep -q 'czr.iconpack:drawable/czr_discord' /tmp/cezar-resources.txt
           grep -q 'xml/appfilter' /tmp/cezar-resources.txt
           grep -q 'xml/drawable' /tmp/cezar-resources.txt
@@ -84,25 +84,19 @@ jobs:
           unzip -Z1 "$APK" | grep -qx 'assets/grayscale_icon_map.xml'
           unzip -p "$APK" assets/appfilter.xml > /tmp/cezar-appfilter.xml
           unzip -p "$APK" assets/drawable.xml > /tmp/cezar-drawable.xml
+          unzip -p "$APK" assets/grayscale_icon_map.xml > /tmp/cezar-grayscale.xml
           bad_components=$(grep -c 'component="ComponentInfo{ComponentInfo{' /tmp/cezar-appfilter.xml || true)
           test "$bad_components" -eq 0 || { echo "APK contains $bad_components malformed double-wrapped components"; exit 1; }
           lawn_mappings=$(grep -c 'drawable="lawn_' /tmp/cezar-appfilter.xml || true)
           lawn_drawables=$(grep -c 'drawable="lawn_' /tmp/cezar-drawable.xml || true)
+          mono_mappings=$(grep -c 'drawable="@drawable/lawn_.*_foreground"' /tmp/cezar-grayscale.xml || true)
           test "$lawn_mappings" -ge 20000 || { echo "APK has only $lawn_mappings Lawnicons mappings"; exit 1; }
           test "$lawn_drawables" -ge 10000 || { echo "APK has only $lawn_drawables Lawnicons catalog entries"; exit 1; }
-          unzip -p "$APK" assets/appfilter.xml > /tmp/cezar-appfilter.xml
-          unzip -p "$APK" assets/drawable.xml > /tmp/cezar-drawable.xml
-          bad_components=$(grep -c 'component="ComponentInfo{ComponentInfo{' /tmp/cezar-appfilter.xml || true)
-          test "$bad_components" -eq 0 || { echo "APK contains $bad_components malformed double-wrapped components"; exit 1; }
-          lawn_mappings=$(grep -c 'drawable="lawn_' /tmp/cezar-appfilter.xml || true)
-          lawn_drawables=$(grep -c 'drawable="lawn_' /tmp/cezar-drawable.xml || true)
-          test "$lawn_mappings" -ge 20000 || { echo "APK has only $lawn_mappings Lawnicons mappings"; exit 1; }
-          test "$lawn_drawables" -ge 10000 || { echo "APK has only $lawn_drawables Lawnicons catalog entries"; exit 1; }
+          test "$mono_mappings" -ge 10000 || { echo "APK has only $mono_mappings Lawnicons monochrome mappings"; exit 1; }
           grep -q 'org.adw.ActivityStarter.THEMES' app/src/main/AndroidManifest.xml
-          echo "Verified packaged Lawnicons drawable resources: $full_vectors"
-          echo "Verified packaged monochrome Lawnicons resources: $mono_vectors"
-          echo "Packaged XML files:"
-          unzip -Z1 "$APK" | grep -E '^res/xml/.*\.xml$' || true
+          echo "Verified Lawnicons foreground vectors: $foreground_vectors"
+          echo "Verified adaptive Lawnicons resources: $adaptive_vectors"
+          echo "Verified monochrome mappings: $mono_mappings"
           echo "APK verification passed."
       - name: Upload APK
         uses: actions/upload-artifact@v4
