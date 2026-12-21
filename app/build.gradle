@@ -28,34 +28,45 @@ tasks.register("generateLawniconsMonochromeVectors") {
   def converted=[];def failed=[]
   entries.each{entry->
    def source=new File(inputDir,entry.resource+".svg")
-   def target=new File(outputDir,entry.resource+"_mono.xml")
+   def temp=new File(outputDir,entry.resource+"_source.xml")
+   def mono=new File(outputDir,entry.resource+"_mono.xml")
+   def full=new File(outputDir,entry.resource+".xml")
    try{
-    target.withOutputStream{stream->parse.invoke(null,source.toPath(),stream)}
-    def xml=target.getText("UTF-8")
+    temp.withOutputStream{stream->parse.invoke(null,source.toPath(),stream)}
+    def xml=temp.getText("UTF-8")
     def wm=(xml=~ /android:viewportWidth="([^"]+)"/)
     def hm=(xml=~ /android:viewportHeight="([^"]+)"/)
     if(!wm.find()||!hm.find())throw new GradleException("Vector viewport not found")
     def w=wm.group(1).toBigDecimal(),h=hm.group(1).toBigDecimal(),radius=Math.min(w,h)*0.28
     def bg="M "+radius+",0 H "+(w-radius)+" A "+radius+","+radius+" 0 0 1 "+w+","+radius+" V "+(h-radius)+" A "+radius+","+radius+" 0 0 1 "+(w-radius)+","+h+" H "+radius+" A "+radius+","+radius+" 0 0 1 0,"+(h-radius)+" V "+radius+" A "+radius+","+radius+" 0 0 1 "+radius+",0 Z"
-    xml=xml.replaceFirst(/<vector[^>]*>/){root->root+"\n    <path android:fillColor=\\"@color/czr_tile\\" android:pathData=\\""+bg+"\\" />"}
-    xml=xml.replaceAll(/android:fillColor="(?!#00000000)[^"]+"/,'android:fillColor="@color/czr_glyph"')
-    xml=xml.replaceAll(/android:strokeColor="(?!#00000000)[^"]+"/,'android:strokeColor="@color/czr_glyph"')
-    target.setText(xml,"UTF-8");converted.add(entry.resource)
-   }catch(Throwable e){target.delete();failed.add(entry.resource);logger.warn("SVG vector conversion failed for "+entry.resource+": "+e.message)}
+    def themed=xml.replaceAll(/android:fillColor="(?!#00000000)[^"]+"/,'android:fillColor="@color/czr_glyph"')
+    themed=themed.replaceAll(/android:strokeColor="(?!#00000000)[^"]+"/,'android:strokeColor="@color/czr_glyph"')
+    mono.setText(themed,"UTF-8")
+    def tiled=themed.replaceFirst(/<vector[^>]*>/){root->root+"\n    <path android:fillColor=\\"@color/czr_tile\\" android:pathData=\\""+bg+"\\" />"}
+    full.setText(tiled,"UTF-8")
+    converted.add(entry.resource)
+   }catch(Throwable e){temp.delete();mono.delete();full.delete();failed.add(entry.resource);logger.warn("SVG vector conversion failed for "+entry.resource+": "+e.message)}
+   temp.delete()
   }
-  def keep=new HashSet(converted.collect{it+"_mono"})
+  def keep=new HashSet(converted)
   ["appfilter.xml","drawable.xml"].each{name->
    def f=file("$projectDir/src/main/res/xml/"+name),xml=f.getText("UTF-8")
-   xml=xml.replaceAll(/<item[^>]*drawable="([^"]+)"[^>]*\/>/){full,res->(res.endsWith("_mono")&&!keep.contains(res))?"":full}
+   xml=xml.replaceAll(/<item[^>]*drawable="([^"]+)"[^>]*\/>/){full,res->
+    def base=res.endsWith("_mono")?res.substring(0,res.length()-5):res
+    ((base.startsWith("lawn_")||base.startsWith("custom_"))&&!keep.contains(base))?"":full
+   }
    f.setText(xml,"UTF-8")
   }
   def map=file("$projectDir/src/main/res/xml/grayscale_icon_map.xml")
   if(map.exists()){
    def xml=map.getText("UTF-8")
-   xml=xml.replaceAll(/<icon[^>]*drawable="@drawable\/([^"]+)"[^>]*\/>/){full,res->keep.contains(res)?full:""}
+   xml=xml.replaceAll(/<icon[^>]*drawable="@drawable\/([^"]+)"[^>]*\/>/){full,res->
+    def base=res.endsWith("_mono")?res.substring(0,res.length()-5):res
+    keep.contains(base)?full:""
+   }
    map.setText(xml,"UTF-8")
   }
-  logger.lifecycle("Lawnicons VectorDrawables="+converted.size()+", failed="+failed.size()+", retained appfilter components="+file("$projectDir/src/main/res/xml/appfilter.xml").text.count("<item component="))
+  logger.lifecycle("Lawnicons scalable vectors="+converted.size()+", failed="+failed.size()+", retained appfilter components="+file("$projectDir/src/main/res/xml/appfilter.xml").text.count("<item component="))
  }
 }
 tasks.named("preBuild").configure{dependsOn(tasks.named("generateLawniconsMonochromeVectors"))}
