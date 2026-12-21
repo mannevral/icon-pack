@@ -67,13 +67,18 @@ jobs:
           test -s "$APK"
           "$AAPT" dump badging "$APK" | grep -q "package: name='czr.iconpack'"
           "$AAPT" dump resources "$APK" > /tmp/cezar-resources.txt
-          grep -q 'lawn_' /tmp/cezar-resources.txt
-          grep -q 'czr_discord' /tmp/cezar-resources.txt
+          full_vectors=$(grep -c 'czr.iconpack:drawable/lawn_' /tmp/cezar-resources.txt || true)
+          mono_vectors=$(grep -c 'czr.iconpack:drawable/lawn_.*_mono' /tmp/cezar-resources.txt || true)
+          test "$full_vectors" -ge 10000 || { echo "Only $full_vectors Lawnicons drawable resources packaged"; exit 1; }
+          test "$mono_vectors" -ge 10000 || { echo "Only $mono_vectors monochrome Lawnicons resources packaged"; exit 1; }
+          grep -q 'czr.iconpack:drawable/czr_discord' /tmp/cezar-resources.txt
           grep -q 'xml/appfilter' /tmp/cezar-resources.txt
           grep -q 'xml/drawable' /tmp/cezar-resources.txt
           grep -q 'xml/grayscale_icon_map' /tmp/cezar-resources.txt
+          echo "Verified packaged Lawnicons drawable resources: $full_vectors"
+          echo "Verified packaged monochrome Lawnicons resources: $mono_vectors"
           echo "Packaged XML files:"
-          unzip -Z1 "$APK" | grep -E '^res/xml/.*\.xml$' || true
+          unzip -Z1 "$APK" | grep -E '^res/xml/.*\\.xml$' || true
           echo "APK verification passed."
       - name: Upload APK
         uses: actions/upload-artifact@v4
