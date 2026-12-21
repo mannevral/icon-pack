@@ -17,26 +17,49 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+
+            <!-- Lawnchair: advertises the pack as providing themed monochrome icons. -->
+            <intent-filter>
+                <action android:name="app.lawnchair.icons.THEMED_ICON" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+
+            <!-- ADW-compatible launchers: announce dynamic Material You and night-mode support. -->
             <intent-filter>
                 <action android:name="org.adw.launcher.THEMES" />
                 <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="org.icontheme.CHANGES_WITH_MATERIAL_YOU_COLORS" />
+                <category android:name="org.icontheme.CHANGES_WITH_DARK_MODE" />
+                <category android:name="org.icontheme.FALLBACK_TO_THEMED_ICON" />
             </intent-filter>
             <intent-filter>
                 <action android:name="org.adw.launcher.icons.ACTION_PICK_ICON" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
+
+            <!-- Nova Launcher custom icon picker. -->
             <intent-filter>
                 <action android:name="com.novalauncher.THEME" />
                 <category android:name="com.novalauncher.category.CUSTOM_ICON_PICKER" />
             </intent-filter>
+
+            <!-- Apex / legacy launcher theme discovery. -->
             <intent-filter>
-                <action android:name="com.anddoes.launcher.THEME" />
-                <category android:name="android.intent.category.DEFAULT" />
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="com.anddoes.launcher.THEME" />
             </intent-filter>
             <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
                 <action android:name="com.gau.go.launcherex.theme" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
+
+            <!-- OnePlus / OxygenOS / ColorOS icon picker integration. -->
+            <intent-filter>
+                <action android:name="net.oneplus.launcher.icons.ACTION_PICK_ICON" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+
             <intent-filter>
                 <action android:name="ginlemon.smartlauncher.THEMES" />
                 <category android:name="android.intent.category.DEFAULT" />
