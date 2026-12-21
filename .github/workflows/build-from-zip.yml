@@ -1,0 +1,107 @@
+name: Build from zip
+
+# Builds the icon pack straight from the zip uploaded to the repository root
+# (czr-icon-pack*.zip; if there are several, the newest name wins) plus any
+# export zips from the app (czr-export*.zip in the root, or incoming/). Nothing is committed back.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'czr-icon-pack*.zip'
+      - 'incoming/*.zip'
+      - 'czr-export*.zip'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (your zips)
+        uses: actions/checkout@v4
+
+      - name: Unpack project
+        run: |
+          set -e
+          z=$(ls -1 czr-icon-pack*.zip | sort -V | tail -1)
+          echo "Building from $z"
+          mkdir -p /tmp/unz
+          unzip -q "$z" -d /tmp/unz
+          root=/tmp/unz
+          if [ "$(ls -1A /tmp/unz | wc -l)" = "1" ] && [ -d "/tmp/unz/$(ls -1A /tmp/unz)" ]; then
+            root="/tmp/unz/$(ls -1A /tmp/unz)"
+          fi
+          mkdir -p proj
+          cp -a "$root"/. proj/
+          mkdir -p proj/incoming
+          cp incoming/*.zip proj/incoming/ 2>/dev/null || true
+          cp czr-export*.zip proj/incoming/ 2>/dev/null || true
+          ls proj
+
+      - name: Fetch Lawnicons
+        uses: actions/checkout@v4
+        with:
+          repository: LawnchairLauncher/lawnicons
+          ref: faffa124cca574f26e771bbe5c78c1b47a9743d6
+          path: proj/third_party/lawnicons
+          sparse-checkout: |
+            /svgs/
+            /app/assets/appfilter.xml
+            /LICENSE
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Restyle icons of your own apps
+        working-directory: proj
+        run: |
+          pip install numpy opencv-python-headless pillow
+          python tools/stylize.py
+
+      - name: Generate icon resources
+        working-directory: proj
+        run: |
+          npm ci --prefix tools
+          node tools/gen.js
+
+      - name: Android SDK
+        run: |
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$SDK/cmdline-tools/latest/bin/sdkmanager" --install "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.14.3
+
+      - name: Build APK
+        working-directory: proj
+        run: gradle --no-daemon assembleRelease
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cezar-icon-pack
+          path: proj/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: restyle-report
+          path: proj/tools/generated/report.txt
+          if-no-files-found: ignore
+          retention-days: 14
