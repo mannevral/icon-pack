@@ -30,5 +30,5 @@ if items:
     for x in items:
         x['components']=[c for c in x['components'] if c not in known]
         if x['components']: old.append(x); known.update(x['components'])
-    f.write_text(json.dumps(old,ensure_ascii=False,indent=2)+'\\n')
+    f.write_text(json.dumps(old,ensure_ascii=False,indent=2)+'\n')
 print('Stylized app icons:',len(items))
