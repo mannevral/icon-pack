@@ -46,7 +46,7 @@ public class MainActivity extends Activity {
         super.onCreate(state);filter=AppFilter.load(this);int pad=dp(20);
         LinearLayout root=new LinearLayout(this);root.setOrientation(LinearLayout.VERTICAL);root.setPadding(pad,dp(32),pad,pad);
         root.addView(text(getString(R.string.app_name),24,true));root.addView(text(getString(R.string.palette_name),14,false));
-        root.addView(spacer(20));root.addView(text(getString(R.string.preview_title),16,true));root.addView(buildPreview());
+        root.addView(spacer(20));root.addView(text(getString(R.string.preview_title),16,true));root.addView(buildPreview());root.addView(text("В паке: "+filter.drawables.size()+" иконок · "+filter.components.size()+" компонентов",12,false));
         root.addView(spacer(20));root.addView(text(getString(R.string.coverage_title),16,true));
         coverageView=text(getString(R.string.coverage_loading),14,false);root.addView(coverageView);
         root.addView(text(getString(R.string.uncovered_hint),12,false));
