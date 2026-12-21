@@ -51,7 +51,6 @@ tasks.register("generateLawniconsMonochromeVectors") {
             def source = new File(inputDir, entry.resource + ".svg")
             def temp = new File(outputDir, entry.resource + "_source.xml")
             def foreground = new File(outputDir, entry.resource + "_foreground.xml")
-            def mono = new File(outputDir, entry.resource + "_mono.xml")
             def full = new File(outputDir, entry.resource + ".xml")
             try {
                 if (!source.isFile()) throw new GradleException("Missing SVG source: " + source)
@@ -71,7 +70,6 @@ tasks.register("generateLawniconsMonochromeVectors") {
                 def foregroundXml = themed.replaceFirst(/<vector[^>]*>/) { root -> root + '\n    ' + group }
                 foregroundXml = foregroundXml.replaceFirst(/<\/vector>/, '</group>\n</vector>')
                 foreground.setText(foregroundXml, "UTF-8")
-                mono.setText(foregroundXml, "UTF-8")
 
                 // Android adaptive icon with an independent monochrome layer.
                 def adaptiveXml = '''<?xml version="1.0" encoding="utf-8"?>
@@ -90,7 +88,6 @@ tasks.register("generateLawniconsMonochromeVectors") {
             } catch (Throwable e) {
                 temp.delete()
                 foreground.delete()
-                mono.delete()
                 full.delete()
                 failed.add(entry.resource)
                 logger.warn("SVG vector conversion failed for " + entry.resource + ": " + e.message)
@@ -103,7 +100,7 @@ tasks.register("generateLawniconsMonochromeVectors") {
             def f = file("$projectDir/src/main/res/xml/" + name)
             def xml = f.getText("UTF-8")
             xml = xml.replaceAll(/<item[^>]*drawable="([^"]+)"[^>]*\/>/) { full, res ->
-                def base = res.endsWith("_mono") ? res.substring(0, res.length()-5) : (res.endsWith("_foreground") ? res.substring(0, res.length()-11) : res)
+                def base = res.endsWith("_foreground") ? res.substring(0, res.length()-11) : res
                 ((base.startsWith("lawn_") || base.startsWith("custom_")) && !keep.contains(base)) ? "" : full
             }
             f.setText(xml, "UTF-8")
