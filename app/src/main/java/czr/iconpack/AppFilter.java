@@ -12,42 +12,36 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-/** Reads both classic icon-pack mappings and modern monochrome package mappings. */
+/** Reads res/xml/appfilter.xml, the same file launchers read from the pack. */
 final class AppFilter {
+
+    /** Component strings in "package/class" form that have a dedicated icon. */
     final Set<String> components = new HashSet<>();
-    final Set<String> themedPackages = new HashSet<>();
+    /** Drawable names of the dedicated icons, in file order, without duplicates. */
     final List<String> drawables = new ArrayList<>();
 
     static AppFilter load(Context context) {
         AppFilter result = new AppFilter();
         Set<String> seen = new HashSet<>();
-        parse(context, R.xml.appfilter, (parser) -> {
-            String component = parser.getAttributeValue(null, "component");
-            String drawable = parser.getAttributeValue(null, "drawable");
-            if (component != null && component.startsWith("ComponentInfo{") && component.endsWith("}")) {
-                String value = component.substring(14, component.length() - 1);
-                result.components.add(value);
-            }
-            if (drawable != null && seen.add(drawable)) result.drawables.add(drawable);
-        });
-        parse(context, R.xml.grayscale_icon_map, (parser) -> {
-            String pkg = parser.getAttributeValue(null, "package");
-            if (pkg != null && !pkg.isEmpty()) result.themedPackages.add(pkg);
-        });
-        return result;
-    }
-
-    private interface TagConsumer { void accept(XmlResourceParser parser); }
-
-    private static void parse(Context context, int resource, TagConsumer consumer) {
-        try (XmlResourceParser parser = context.getResources().getXml(resource)) {
-            int event = parser.getEventType();
+        try (XmlResourceParser p = context.getResources().getXml(R.xml.appfilter)) {
+            int event = p.getEventType();
             while (event != XmlPullParser.END_DOCUMENT) {
-                if (event == XmlPullParser.START_TAG) consumer.accept(parser);
-                event = parser.next();
+                if (event == XmlPullParser.START_TAG && "item".equals(p.getName())) {
+                    String component = p.getAttributeValue(null, "component");
+                    String drawable = p.getAttributeValue(null, "drawable");
+                    if (component != null && component.startsWith("ComponentInfo{")
+                            && component.endsWith("}")) {
+                        result.components.add(component.substring(14, component.length() - 1));
+                    }
+                    if (drawable != null && seen.add(drawable)) {
+                        result.drawables.add(drawable);
+                    }
+                }
+                event = p.next();
             }
         } catch (XmlPullParserException | IOException e) {
-            throw new IllegalStateException("Icon mapping XML is unreadable: " + resource, e);
+            throw new IllegalStateException("appfilter.xml is unreadable", e);
         }
+        return result;
     }
 }

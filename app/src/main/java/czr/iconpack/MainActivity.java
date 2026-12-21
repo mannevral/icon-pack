@@ -107,9 +107,7 @@ public class MainActivity extends Activity {
         Intent main = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER);
         List<ResolveInfo> apps = pm.queryIntentActivities(main, 0);
         int total = 0;
-        int exact = 0;
-        int themed = 0;
-        int uncoveredCount = 0;
+        int covered = 0;
         List<String> missing = new ArrayList<>();
         for (ResolveInfo ri : apps) {
             String pkg = ri.activityInfo.packageName;
@@ -119,21 +117,18 @@ public class MainActivity extends Activity {
             total++;
             String component = pkg + "/" + ri.activityInfo.name;
             if (filter.components.contains(component)) {
-                exact++;
+                covered++;
             } else {
-                if (filter.themedPackages.contains(pkg)) themed++;
-                else uncoveredCount++;
-                missing.add(component);
+                missing.add("<!-- " + ri.loadLabel(pm) + " -->\n<item component=\"ComponentInfo{"
+                        + component + "}\" drawable=\"\" />");
             }
         }
         final int fTotal = total;
-        final int fExact = exact;
-        final int fThemed = themed;
-        final int fUncovered = uncoveredCount;
+        final int fCovered = covered;
         runOnUiThread(() -> {
             uncovered.clear();
             uncovered.addAll(missing);
-            coverageView.setText(getString(R.string.coverage_fmt, fTotal, fExact, fThemed, fUncovered));
+            coverageView.setText(getString(R.string.coverage_fmt, fTotal, fCovered, fTotal - fCovered));
             copyButton.setEnabled(true);
         });
     }
