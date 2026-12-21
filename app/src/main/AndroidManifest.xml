@@ -27,7 +27,12 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
 
-            <!-- ADW-compatible launchers: announce dynamic Material You and night-mode support. -->
+            <!-- Standard ADW icon-pack discovery action. -->
+            <intent-filter>
+                <action android:name="org.adw.ActivityStarter.THEMES" />
+            </intent-filter>
+
+            <!-- Legacy ADW action retained for launchers using the older alias. -->
             <intent-filter>
                 <action android:name="org.adw.launcher.THEMES" />
                 <category android:name="android.intent.category.DEFAULT" />
