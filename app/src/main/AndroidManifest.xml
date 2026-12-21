@@ -17,6 +17,7 @@
         <meta-data android:name="czr.iconpack.DRAWABLES" android:resource="@xml/drawable" />
         <!-- Nova/ADW-compatible icon-pack metadata. Some OEM launchers query this instead of opening the dashboard. -->
         <meta-data android:name="com.novalauncher.THEME" android:resource="@xml/appfilter" />
+        <meta-data android:name="com.teslacoilsw.launcher.THEME" android:resource="@xml/appfilter" />
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
