@@ -1,19 +1,78 @@
-const fs=require('fs'),path=require('path'); const {Resvg}=require('@resvg/resvg-js');
+const fs=require('fs'),path=require('path');
+const {Resvg}=require('@resvg/resvg-js');
 const ROOT=path.resolve(__dirname,'..'), UP=path.join(__dirname,'lawnicons'), SVG=path.join(UP,'svgs');
 const af=path.join(UP,'app/assets/appfilter.xml');
 if(!fs.existsSync(af)||!fs.existsSync(SVG)) throw Error('Pinned Lawnicons checkout missing');
-const read=p=>fs.readFileSync(p,'utf8'), esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
-const attr=(t,k)=>{const m=t.match(new RegExp('\\b'+k+'="([^"]*)"'));return m?m[1].replace(/&amp;/g,'&').replace(/&quot;/g,'"'):null};
-const own=read(path.join(ROOT,'app/src/main/res/xml/appfilter.xml'));
+const read=p=>fs.readFileSync(p,'utf8');
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const attr=(tag,key)=>{const m=tag.match(new RegExp('\\b'+key+'="([^"]*)"'));return m?m[1].replace(/&amp;/g,'&').replace(/&quot;/g,'"'):null};
+let own=read(path.join(ROOT,'app/src/main/res/xml/appfilter.xml'));
+own=own.replace(/^\s*<iconback[^>]*\/>\s*$/gm,'').replace(/^\s*<iconmask[^>]*\/>\s*$/gm,'').replace(/^\s*<iconupon[^>]*\/>\s*$/gm,'').replace(/^\s*<scale[^>]*\/>\s*$/gm,'');
 const ownSet=new Set([...own.matchAll(/component="ComponentInfo[{]([^}]+)[}]"/g)].map(m=>m[1]));
-const map=new Map();
-for(const m of read(af).matchAll(/<item[^>]*\/>/g)){const t=m[0];if(attr(t,'drawableIgnore')==='true')continue;const c=attr(t,'component'),d=attr(t,'drawable'),n=attr(t,'name')||d;if(!c||!d||ownSet.has(c)||!fs.existsSync(path.join(SVG,d+'.svg')))continue;if(!map.has(c))map.set(c,{component:c,drawable:d,name:n});}
-const used=new Map();for(const x of map.values()){x.resource='lawn_'+x.drawable.replace(/[^a-zA-Z0-9_]/g,'_').toLowerCase();if(!used.has(x.resource))used.set(x.resource,x.drawable);}
-let converted=0,failed=0;for(const [res,d] of used){let svg=read(path.join(SVG,d+'.svg')).replace(/(fill|stroke)="(?!none|url\\()[^"]*"/gi,'$1="#FFFFFF"').replace(/(fill|stroke):\\s*(?!none|url\\()[^;}"']+/gi,'$1:#FFFFFF').replace(/currentColor/gi,'#FFFFFF');try{const png=new Resvg(svg,{fitTo:{mode:'width',value:128}}).render().asPng();for(const flavor of ['lavender','rose']){const dir=path.join(ROOT,'app/src',flavor,'res/drawable-nodpi');fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,res+'.png'),png);}converted++;}catch(e){failed++;}}
-const extraPath=path.join(__dirname,'generated-apps.json'),extra=fs.existsSync(extraPath)?JSON.parse(read(extraPath)):[];
-for(const x of extra){const res='czr_custom_'+x.name,src=path.join(__dirname,'generated-icons',res+'.png');if(!fs.existsSync(src))continue;for(const f of ['lavender','rose']){const dir=path.join(ROOT,'app/src',f,'res/drawable-nodpi');fs.mkdirSync(dir,{recursive:true});fs.copyFileSync(src,path.join(dir,res+'.png'));}for(const c of x.components||[])if(!ownSet.has(c))map.set(c,{component:c,resource:res,name:x.label||x.name});}
-let app=own.replace(/<\/resources>\s*$/,'');for(const x of map.values())app+='    <item component="ComponentInfo{'+esc(x.component)+'}" drawable="'+x.resource+'" />\n';app+='</resources>\n';fs.writeFileSync(path.join(ROOT,'app/src/main/res/xml/appfilter.xml'),app);
-let icons='<?xml version="1.0" encoding="utf-8"?>\n<icons>\n';for(const x of map.values())icons+='    <icon drawable="@drawable/'+x.resource+'" package="'+esc(x.component.split('/')[0])+'" name="'+esc(x.name)+'" />\n';icons+='</icons>\n';fs.writeFileSync(path.join(ROOT,'app/src/main/res/xml/grayscale_icon_map.xml'),icons);
-let dr=read(path.join(ROOT,'app/src/main/res/xml/drawable.xml')).replace(/<\/resources>\s*$/,'');for(const res of used.keys())dr+='    <item drawable="'+res+'" />\n';for(const x of extra)dr+='    <item drawable="czr_custom_'+x.name+'" />\n';dr+='</resources>\n';fs.writeFileSync(path.join(ROOT,'app/src/main/res/xml/drawable.xml'),dr);
-fs.mkdirSync(path.join(ROOT,'app/src/main/assets'),{recursive:true});fs.copyFileSync(path.join(UP,'LICENSE'),path.join(ROOT,'app/src/main/assets/lawnicons-LICENSE.txt'));
-console.log('Lawnicons converted='+converted+' skipped='+failed+' extra components='+map.size);
+const mappings=new Map();
+for(const match of read(af).matchAll(/<item[^>]*\/>/g)){
+  const tag=match[0];
+  if(attr(tag,'drawableIgnore')==='true') continue;
+  const component=attr(tag,'component'), drawable=attr(tag,'drawable'), name=attr(tag,'name')||drawable;
+  if(!component||!drawable||ownSet.has(component)||!fs.existsSync(path.join(SVG,drawable+'.svg'))) continue;
+  if(!mappings.has(component)) mappings.set(component,{component,drawable,name});
+}
+const byResource=new Map();
+for(const item of mappings.values()){
+  item.resource='lawn_'+item.drawable.replace(/[^a-zA-Z0-9_]/g,'_').toLowerCase();
+  if(!byResource.has(item.resource)) byResource.set(item.resource,item.drawable);
+}
+const successful=new Set();
+let failed=0;
+for(const [resource,filename] of byResource){
+  let svg=read(path.join(SVG,filename+'.svg'));
+  svg=svg.replace(/(fill|stroke)="(?!none|url\()[^"]*"/gi,'$1="#FFFFFF"');
+  svg=svg.replace(/(fill|stroke):\s*(?!none|url\()[^;}"']+/gi,'$1:#FFFFFF');
+  svg=svg.replace(/currentColor/gi,'#FFFFFF');
+  try{
+    const png=new Resvg(svg,{fitTo:{mode:'width',value:128}}).render().asPng();
+    for(const flavor of ['lavender','rose']){
+      const dir=path.join(ROOT,'app/src',flavor,'res/drawable-nodpi');
+      fs.mkdirSync(dir,{recursive:true});
+      fs.writeFileSync(path.join(dir,resource+'.png'),png);
+    }
+    successful.add(resource);
+  }catch(error){failed++;console.warn('Skipped SVG',filename,error.message);}
+}
+const extraFile=path.join(__dirname,'generated-apps.json');
+const extras=fs.existsSync(extraFile)?JSON.parse(read(extraFile)):[];
+for(const item of extras){
+  const resource='czr_custom_'+item.name;
+  const source=path.join(__dirname,'generated-icons',resource+'.png');
+  if(!fs.existsSync(source)) continue;
+  for(const flavor of ['lavender','rose']){
+    const dir=path.join(ROOT,'app/src',flavor,'res/drawable-nodpi');
+    fs.mkdirSync(dir,{recursive:true});
+    fs.copyFileSync(source,path.join(dir,resource+'.png'));
+  }
+  successful.add(resource);
+  for(const component of item.components||[]){
+    if(!ownSet.has(component)) mappings.set(component,{component,resource,name:item.label||item.name});
+  }
+}
+let appfilter=own.replace(/<\/resources>\s*$/,'');
+for(const item of mappings.values()){
+  item.resource=item.resource||('lawn_'+item.drawable.replace(/[^a-zA-Z0-9_]/g,'_').toLowerCase());
+  if(successful.has(item.resource)) appfilter+='    <item component="ComponentInfo{'+esc(item.component)+'}" drawable="'+item.resource+'" />\n';
+}
+appfilter+='</resources>\n';
+fs.writeFileSync(path.join(ROOT,'app/src/main/res/xml/appfilter.xml'),appfilter);
+let iconMap='<?xml version="1.0" encoding="utf-8"?>\n<icons>\n';
+for(const item of mappings.values()){
+  item.resource=item.resource||('lawn_'+item.drawable.replace(/[^a-zA-Z0-9_]/g,'_').toLowerCase());
+  if(successful.has(item.resource)) iconMap+='    <icon drawable="@drawable/'+item.resource+'" package="'+esc(item.component.split('/')[0])+'" name="'+esc(item.name)+'" />\n';
+}
+iconMap+='</icons>\n';
+fs.writeFileSync(path.join(ROOT,'app/src/main/res/xml/grayscale_icon_map.xml'),iconMap);
+let drawableXml=read(path.join(ROOT,'app/src/main/res/xml/drawable.xml')).replace(/<\/resources>\s*$/,'');
+for(const resource of successful) drawableXml+='    <item drawable="'+resource+'" />\n';
+drawableXml+='</resources>\n';
+fs.writeFileSync(path.join(ROOT,'app/src/main/res/xml/drawable.xml'),drawableXml);
+fs.mkdirSync(path.join(ROOT,'app/src/main/assets'),{recursive:true});
+fs.copyFileSync(path.join(UP,'LICENSE'),path.join(ROOT,'app/src/main/assets/lawnicons-LICENSE.txt'));
+console.log('Lawnicons SVGs converted='+byResource.size+' successful='+successful.size+' skipped='+failed+' mapped components='+mappings.size);
