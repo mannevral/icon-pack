@@ -72,14 +72,24 @@ tasks.register("generateLawniconsMonochromeVectors") {
                 foreground.setText(foregroundXml, "UTF-8")
 
                 // Android adaptive icon with an independent monochrome layer.
+                // Match Lawnicons' adaptive-icon structure: foreground and monochrome
+                // are layer-lists containing inset drawables, not direct inset children.
                 def adaptiveXml = '''<?xml version="1.0" encoding="utf-8"?>
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@color/czr_tile" />
     <foreground>
-        <inset android:drawable="@drawable/''' + entry.resource + '''_foreground" android:inset="23%" />
+        <layer-list>
+            <item>
+                <inset android:drawable="@drawable/''' + entry.resource + '''_foreground" android:inset="32%" />
+            </item>
+        </layer-list>
     </foreground>
     <monochrome>
-        <inset android:drawable="@drawable/''' + entry.resource + '''_foreground" android:inset="23%" />
+        <layer-list>
+            <item>
+                <inset android:drawable="@drawable/''' + entry.resource + '''_foreground" android:inset="28%" />
+            </item>
+        </layer-list>
     </monochrome>
 </adaptive-icon>
 '''
