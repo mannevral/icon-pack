@@ -13,7 +13,7 @@ for(const m of read(af).matchAll(/<item[^>]*\/>/g)){
  if(attr(tag,'drawableIgnore')==='true'||!component||!drawable||ownSet.has(component))continue;
  const src=path.join(SVG,drawable+'.svg');if(!fs.existsSync(src))continue;
  const resource='lawn_'+drawable.replace(/[^a-zA-Z0-9_]/g,'_').toLowerCase();
- try{const svg=read(src);if(!svg.includes('<svg')||!svg.includes('<path'))throw Error('SVG has no path data');if(!resources.has(resource)){fs.copyFileSync(src,path.join(input,resource+'.svg'));resources.set(resource,{resource});}mappings.set(component,{component,resource,name});}
+ try{const svg=read(src);if(!/<svg(?:\\s|>)/.test(svg))throw Error('Invalid SVG root');if(!resources.has(resource)){fs.copyFileSync(src,path.join(input,resource+'.svg'));resources.set(resource,{resource});}mappings.set(component,{component,resource,name});}
  catch(e){rejected++;console.warn('Invalid Lawnicons SVG skipped:',drawable,e.message);}
 }
 const extraFile=path.join(__dirname,'generated-apps.json'),extras=fs.existsSync(extraFile)?JSON.parse(read(extraFile)):[];
