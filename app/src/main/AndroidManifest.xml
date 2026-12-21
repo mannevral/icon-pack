@@ -12,6 +12,9 @@
         android:label="@string/app_name"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
+        <!-- Keep launcher theme XML resources packaged in the APK. -->
+        <meta-data android:name="czr.iconpack.APPFILTER" android:resource="@xml/appfilter" />
+        <meta-data android:name="czr.iconpack.DRAWABLES" android:resource="@xml/drawable" />
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
