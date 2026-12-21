@@ -25,10 +25,10 @@ for(const item of extras){
 }
 fs.writeFileSync(path.join(__dirname,'lawnicons-vector-map.json'),JSON.stringify([...resources.keys()].map(resource=>({resource}))));
 let appfilter=own.replace(/<\/resources>\s*$/,'');
-for(const item of mappings.values())appfilter+='    <item component="ComponentInfo{'+esc(item.component)+'}" drawable="'+item.resource+'_mono" />\n';
+for(const item of mappings.values())appfilter+='    <item component="ComponentInfo{'+esc(item.component)+'}" drawable="'+item.resource+'" />\n';
 appfilter+='</resources>\n';fs.writeFileSync(path.join(ROOT,'app/src/main/res/xml/appfilter.xml'),appfilter);
 let dr=read(path.join(ROOT,'app/src/main/res/xml/drawable.xml')).replace(/<\/resources>\s*$/,'');
-for(const resource of resources.keys())dr+='    <item drawable="'+resource+'_mono" />\n';
+for(const resource of resources.keys())dr+='    <item drawable="'+resource+'" />\n';
 dr+='</resources>\n';fs.writeFileSync(path.join(ROOT,'app/src/main/res/xml/drawable.xml'),dr);
 let iconMap='<?xml version="1.0" encoding="utf-8"?>\n<icons>\n';
 for(const item of mappings.values())iconMap+='    <icon drawable="@drawable/'+item.resource+'_mono" package="'+esc(item.component.split('/')[0])+'" name="'+esc(item.name)+'" />\n';
