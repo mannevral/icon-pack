@@ -69,7 +69,7 @@ tasks.register("generateLawniconsMonochromeVectors") {
                 def ty = (h * (1-scale)) / 2
                 def group = '<group android:scaleX="' + scale + '" android:scaleY="' + scale + '" android:translateX="' + tx + '" android:translateY="' + ty + '">'
                 def foregroundXml = themed.replaceFirst(/<vector[^>]*>/) { root -> root + '\n    ' + group }
-                foregroundXml = foregroundXml.replaceFirst(/<\\/vector>/, '</group>\\n</vector>')
+                foregroundXml = foregroundXml.replaceFirst(/<\/vector>/, '</group>\n</vector>')
                 foreground.setText(foregroundXml, "UTF-8")
                 mono.setText(foregroundXml, "UTF-8")
 
