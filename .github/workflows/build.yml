@@ -75,6 +75,10 @@ jobs:
           grep -q 'xml/appfilter' /tmp/cezar-resources.txt
           grep -q 'xml/drawable' /tmp/cezar-resources.txt
           grep -q 'xml/grayscale_icon_map' /tmp/cezar-resources.txt
+          unzip -Z1 "$APK" | grep -qx 'assets/appfilter.xml'
+          unzip -Z1 "$APK" | grep -qx 'assets/drawable.xml'
+          unzip -Z1 "$APK" | grep -qx 'assets/grayscale_icon_map.xml'
+          grep -q 'org.adw.ActivityStarter.THEMES' app/src/main/AndroidManifest.xml
           echo "Verified packaged Lawnicons drawable resources: $full_vectors"
           echo "Verified packaged monochrome Lawnicons resources: $mono_vectors"
           echo "Packaged XML files:"
