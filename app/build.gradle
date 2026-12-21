@@ -107,6 +107,15 @@ tasks.register("generateLawniconsMonochromeVectors") {
             map.setText(xml, "UTF-8")
         }
 
+        // Some launchers read icon-pack metadata from assets instead of res/xml.
+        // Copy the final, post-filtered maps so both discovery paths stay in sync.
+        def assetsDir = file("$projectDir/src/main/assets")
+        assetsDir.mkdirs()
+        ["appfilter.xml", "drawable.xml", "grayscale_icon_map.xml"].each { name ->
+            def source = file("$projectDir/src/main/res/xml/" + name)
+            if (source.isFile()) source.copyTo(new File(assetsDir, name), true)
+        }
+
         def appfilter = file("$projectDir/src/main/res/xml/appfilter.xml").getText("UTF-8")
         def componentCount = (appfilter =~ /<item component=/).count
         if (converted.size() < 10000 || componentCount < 20000) {
