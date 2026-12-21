@@ -4,6 +4,9 @@ const af=path.join(UP,'app/assets/appfilter.xml');
 if(!fs.existsSync(af)||!fs.existsSync(SVG))throw Error('Pinned Lawnicons checkout missing');
 const read=p=>fs.readFileSync(p,'utf8'),esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const attr=(tag,key)=>{const m=tag.match(new RegExp('\\b'+key+'="([^"]*)"'));return m?m[1].replace(/&amp;/g,'&').replace(/&quot;/g,'"'):null};
+// Upstream Lawnicons may already wrap component values in ComponentInfo{...}.
+// Store only package/class internally; the writer below adds exactly one wrapper.
+const normalizeComponent=value=>{const m=value&&value.match(/^ComponentInfo\{(.+)\}$/);return m?m[1]:value};
 const own=read(path.join(ROOT,'app/src/main/res/xml/appfilter.xml'));
 const ownSet=new Set([...own.matchAll(/component="ComponentInfo[{]([^}]+)[}]"/g)].map(m=>m[1]));
 const mappings=new Map(),resources=new Map(),input=path.join(ROOT,'app/build/generated/lawnicons-svg-input');
@@ -24,6 +27,7 @@ for(const item of extras){
  }catch(e){console.warn('Invalid exported SVG skipped:',item.name,e.message);}
 }
 fs.writeFileSync(path.join(__dirname,'lawnicons-vector-map.json'),JSON.stringify([...resources.keys()].map(resource=>({resource}))));
+for(const component of mappings.keys())if(component.includes('ComponentInfo{')||component.includes('{')||component.includes('}'))throw Error('Component was not normalized: '+component);
 let appfilter=own.replace(/<\/resources>\s*$/,'');
 for(const item of mappings.values())appfilter+='    <item component="ComponentInfo{'+esc(item.component)+'}" drawable="'+item.resource+'" />\n';
 appfilter+='</resources>\n';fs.writeFileSync(path.join(ROOT,'app/src/main/res/xml/appfilter.xml'),appfilter);
