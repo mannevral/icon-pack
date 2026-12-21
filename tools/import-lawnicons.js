@@ -35,7 +35,7 @@ let dr=read(path.join(ROOT,'app/src/main/res/xml/drawable.xml')).replace(/<\/res
 for(const resource of resources.keys())dr+='    <item drawable="'+resource+'" />\n';
 dr+='</resources>\n';fs.writeFileSync(path.join(ROOT,'app/src/main/res/xml/drawable.xml'),dr);
 let iconMap=read(path.join(ROOT,'app/src/main/res/xml/grayscale_icon_map.xml')).replace(/<\/icons>\s*$/,'');
-for(const item of mappings.values())iconMap+='    <icon drawable="@drawable/'+item.resource+'_mono" package="'+esc(item.component.split('/')[0])+'" name="'+esc(item.name)+'" />\n';
+for(const item of mappings.values())iconMap+='    <icon drawable="@drawable/'+item.resource+'_foreground" package="'+esc(item.component.split('/')[0])+'" name="'+esc(item.name)+'" />\n';
 iconMap+='</icons>\n';fs.writeFileSync(path.join(ROOT,'app/src/main/res/xml/grayscale_icon_map.xml'),iconMap);
 fs.mkdirSync(path.join(ROOT,'app/src/main/assets'),{recursive:true});fs.copyFileSync(path.join(UP,'LICENSE'),path.join(ROOT,'app/src/main/assets/lawnicons-LICENSE.txt'));
 console.log('Lawnicons vector sources='+resources.size+', mapped components='+mappings.size+', invalid SVGs='+rejected);
