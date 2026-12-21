@@ -55,13 +55,13 @@ jobs:
           APK=app/build/outputs/apk/release/app-release.apk
           test -s "$APK"
           "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$APK" | grep -q "package: name='czr.iconpack'"
-          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump resources "$APK" > /tmp/cezar-resources.txt
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump resources > /tmp/cezar-resources.txt
           grep -q 'lawn_' /tmp/cezar-resources.txt
           grep -q 'czr_discord' /tmp/cezar-resources.txt
           # Verify the compiled APK XML, not just the mutable source files.
-          "$ANDROID_HOME/build-tools/36.0.0/aapt2" dump xmltree --file res/xml/appfilter.xml "$APK" > /tmp/cezar-appfilter.txt
-          "$ANDROID_HOME/build-tools/36.0.0/aapt2" dump xmltree --file res/xml/drawable.xml "$APK" > /tmp/cezar-drawable.txt
-          "$ANDROID_HOME/build-tools/36.0.0/aapt2" dump xmltree --file res/xml/grayscale_icon_map.xml "$APK" > /tmp/cezar-grayscale.txt
+          "$ANDROID_HOME/build-tools/36.0.0/aapt2" dump xmltree "$APK" --file res/xml/appfilter.xml > /tmp/cezar-appfilter.txt
+          "$ANDROID_HOME/build-tools/36.0.0/aapt2" dump xmltree "$APK" --file res/xml/drawable.xml > /tmp/cezar-drawable.txt
+          "$ANDROID_HOME/build-tools/36.0.0/aapt2" dump xmltree "$APK" --file res/xml/grayscale_icon_map.xml > /tmp/cezar-grayscale.txt
           test "$(grep -c 'E: item' /tmp/cezar-appfilter.txt)" -ge 20000
           test "$(grep -c 'E: item' /tmp/cezar-drawable.txt)" -ge 10000
           test "$(grep -c 'E: icon' /tmp/cezar-grayscale.txt)" -ge 20000
