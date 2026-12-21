@@ -1,4 +1,4 @@
-const fs=require('fs'),path=require('path'),{Resvg}=require('@resvg/resvg-js');
+const fs=require('fs'),path=require('path');
 const ROOT=path.resolve(__dirname,'..'),UP=path.join(__dirname,'lawnicons'),SVG=path.join(UP,'svgs');
 const af=path.join(UP,'app/assets/appfilter.xml');
 if(!fs.existsSync(af)||!fs.existsSync(SVG))throw Error('Pinned Lawnicons checkout missing');
@@ -13,13 +13,13 @@ for(const m of read(af).matchAll(/<item[^>]*\/>/g)){
  if(attr(tag,'drawableIgnore')==='true'||!component||!drawable||ownSet.has(component))continue;
  const src=path.join(SVG,drawable+'.svg');if(!fs.existsSync(src))continue;
  const resource='lawn_'+drawable.replace(/[^a-zA-Z0-9_]/g,'_').toLowerCase();
- try{const svg=read(src);new Resvg(svg).render();if(!resources.has(resource)){fs.copyFileSync(src,path.join(input,resource+'.svg'));resources.set(resource,{resource});}mappings.set(component,{component,resource,name});}
+ try{const svg=read(src);if(!svg.includes('<svg')||!svg.includes('<path'))throw Error('SVG has no path data');if(!resources.has(resource)){fs.copyFileSync(src,path.join(input,resource+'.svg'));resources.set(resource,{resource});}mappings.set(component,{component,resource,name});}
  catch(e){rejected++;console.warn('Invalid Lawnicons SVG skipped:',drawable,e.message);}
 }
 const extraFile=path.join(__dirname,'generated-apps.json'),extras=fs.existsSync(extraFile)?JSON.parse(read(extraFile)):[];
 for(const item of extras){
  const resource='custom_'+item.name,src=path.join(__dirname,'generated-icons',resource+'.svg');if(!fs.existsSync(src))continue;
- try{const svg=read(src);new Resvg(svg).render();fs.copyFileSync(src,path.join(input,resource+'.svg'));resources.set(resource,{resource});
+ try{const svg=read(src);if(!svg.includes('<svg')||!svg.includes('<path'))throw Error('SVG has no path data');fs.copyFileSync(src,path.join(input,resource+'.svg'));resources.set(resource,{resource});
   for(const component of item.components||[])if(!ownSet.has(component))mappings.set(component,{component,resource,name:item.label||item.name});
  }catch(e){console.warn('Invalid exported SVG skipped:',item.name,e.message);}
 }
