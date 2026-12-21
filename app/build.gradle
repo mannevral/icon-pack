@@ -113,7 +113,10 @@ tasks.register("generateLawniconsMonochromeVectors") {
         assetsDir.mkdirs()
         ["appfilter.xml", "drawable.xml", "grayscale_icon_map.xml"].each { name ->
             def source = file("$projectDir/src/main/res/xml/" + name)
-            if (source.isFile()) {\n                def destination = new File(assetsDir, name)\n                java.nio.file.Files.copy(source.toPath(), destination.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)\n            }
+            if (source.isFile()) {
+                def destination = new File(assetsDir, name)
+                java.nio.file.Files.copy(source.toPath(), destination.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+            }
         }
 
         def appfilter = file("$projectDir/src/main/res/xml/appfilter.xml").getText("UTF-8")
