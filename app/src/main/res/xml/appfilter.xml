@@ -1,12 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Fallback for apps without a dedicated icon: launcher draws the original
-         icon scaled onto the rounded tile, clipped by the mask. -->
-    <iconback img1="czr_iconback" />
-    <iconmask img1="czr_iconmask" />
-    <iconupon img1="czr_iconupon" />
-    <scale factor="0.62" />
-
     <item component="ComponentInfo{com.discord/com.discord.app.AppActivity$Main}" drawable="czr_discord" />
     <item component="ComponentInfo{com.google.android.gm/com.google.android.gm.ConversationListActivityGmail}" drawable="czr_gmail" />
     <item component="ComponentInfo{com.google.android.googlequicksearchbox/com.google.android.googlequicksearchbox.SearchActivity}" drawable="czr_google" />

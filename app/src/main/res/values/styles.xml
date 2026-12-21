@@ -4,6 +4,6 @@
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:navigationBarColor">@color/czr_tile</item>
         <item name="android:windowLightNavigationBar">true</item>
-        <item name="android:colorAccent">#65558F</item>
+        <item name="android:colorAccent">@color/czr_glyph</item>
     </style>
 </resources>

@@ -1,13 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name">ČEZAR Icon Pack</string>
+    <string name="palette_name">Системный акцент · светлая и тёмная тема</string>
     <string name="preview_title">Иконки пака</string>
     <string name="coverage_title">Покрытие на этом устройстве</string>
     <string name="coverage_loading">Считаю установленные приложения…</string>
     <string name="coverage_fmt">Приложений с лаунчера: %1$d\nГотовая иконка в паке: %2$d\nБез готовой иконки: %3$d</string>
-    <string name="uncovered_hint">Приложения без готовой иконки лаунчер оформит сам: оригинальная иконка встанет на скруглённую плитку пака. Это работает только в лаунчерах, которые поддерживают iconback/iconmask/iconupon.</string>
+    <string name="uncovered_hint">Приложения без готовой иконки останутся со стандартным значком. Автоматическая подмена оригиналов зависит от поддержки icon pack вашим лаунчером.</string>
     <string name="copy_uncovered">Скопировать список приложений без иконки</string>
     <string name="copied">Список скопирован: %1$d шт.</string>
     <string name="nothing_to_copy">Все приложения уже покрыты</string>
     <string name="apply_title">Как применить</string>
-    <string name="apply_text">1. Откройте настройки иконок в вашем лаунчере и выберите «ČEZAR Icon Pack».\n2. Если штатный лаунчер ColorOS/OxygenOS вашей прошивки не показывает сторонние паки, примените пак через Nova, Lawnchair, Niagara, Smart Launcher или другой лаунчер с поддержкой ADW-паков.\n3. Размер иконок задаётся настройками лаунчера, пак его не меняет: плитки нарисованы с запасом и без обрезки на любом размере.</string>
+    <string name="apply_text">1. Откройте настройки иконок в лаунчере и выберите «ČEZAR Icon Pack».\n2. Поддержка сторонних icon pack зависит от прошивки и лаунчера. ADW-совместимые паки поддерживаются Nova, Lawnchair, Niagara, Smart Launcher и другими совместимыми лаунчерами.\n3. Цвет глифов и плиток берётся из системной палитры Android 12+; на более старых версиях используется встроенная светлая/тёмная палитра.</string>
 </resources>
