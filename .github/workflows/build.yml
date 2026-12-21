@@ -1,4 +1,4 @@
-name: Build icon pack APK
+name: Build ČEZAR Icon Pack APK
 on:
   push:
     branches: [main, feature/system-themed-fallback, feature/installed-apps-coverage, feature/lawnicons-export-stylize]
@@ -31,12 +31,14 @@ jobs:
           node-version: '20'
           cache: npm
           cache-dependency-path: tools/package-lock.json
-      - name: Generate and import icons
+      - name: Generate and import all vector icons
         run: |
           npm ci --prefix tools
           python tools/stylize.py
           node tools/gen.js
           node tools/import-lawnicons.js
+          test "$(find app/build/generated/lawnicons-svg-input -maxdepth 1 -name '*.svg' | wc -l)" -ge 10000
+          test "$(grep -c '<item component=' app/src/main/res/xml/appfilter.xml)" -ge 20000
       - name: Set up Android SDK
         run: |
           echo "ANDROID_HOME=${ANDROID_HOME:-/usr/local/lib/android/sdk}" >> "$GITHUB_ENV"
@@ -46,15 +48,20 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.14.3
-      - name: Build APKs
+      - name: Build single APK
         run: gradle --no-daemon assembleRelease
-      - name: Verify APK outputs
+      - name: Verify APK and icon resources
         run: |
-          test -s app/build/outputs/apk/lavender/release/app-lavender-release.apk
-          test -s app/build/outputs/apk/rose/release/app-rose-release.apk
+          APK=app/build/outputs/apk/release/app-release.apk
+          test -s "$APK"
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$APK" | grep -q "package: name='czr.iconpack'"
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump resources "$APK" > /tmp/cezar-resources.txt
+          grep -q 'lawn_' /tmp/cezar-resources.txt
+          grep -q 'czr_discord' /tmp/cezar-resources.txt
+          test "$(grep -c '<item component=' app/src/main/res/xml/appfilter.xml)" -ge 20000
       - uses: actions/upload-artifact@v4
         with:
           name: cezar-icon-pack
-          path: app/build/outputs/apk/*/release/*.apk
+          path: app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 14
