@@ -9,7 +9,7 @@ const ownSet=new Set([...own.matchAll(/component="ComponentInfo[{]([^}]+)[}]"/g)
 const mappings=new Map(),resources=new Map(),input=path.join(ROOT,'app/build/generated/lawnicons-svg-input');
 fs.mkdirSync(input,{recursive:true});let rejected=0;
 for(const m of read(af).matchAll(/<item[^>]*\/>/g)){
- const tag=m[0],component=attr(tag,'component'),drawable=attr(tag,'drawable'),name=attr(tag,'name')||drawable;
+ const tag=m[0],component=normalizeComponent(attr(tag,'component')),drawable=attr(tag,'drawable'),name=attr(tag,'name')||drawable;
  if(attr(tag,'drawableIgnore')==='true'||!component||!drawable||ownSet.has(component))continue;
  const src=path.join(SVG,drawable+'.svg');if(!fs.existsSync(src))continue;
  const resource='lawn_'+drawable.replace(/[^a-zA-Z0-9_]/g,'_').toLowerCase();
@@ -20,7 +20,7 @@ const extraFile=path.join(__dirname,'generated-apps.json'),extras=fs.existsSync(
 for(const item of extras){
  const resource='custom_'+item.name,src=path.join(__dirname,'generated-icons',resource+'.svg');if(!fs.existsSync(src))continue;
  try{const svg=read(src);if(!svg.includes('<svg')||!svg.includes('<path'))throw Error('SVG has no path data');fs.copyFileSync(src,path.join(input,resource+'.svg'));resources.set(resource,{resource});
-  for(const component of item.components||[])if(!ownSet.has(component))mappings.set(component,{component,resource,name:item.label||item.name});
+  for(const rawComponent of item.components||[]){const component=normalizeComponent(rawComponent);if(!ownSet.has(component))mappings.set(component,{component,resource,name:item.label||item.name});}
  }catch(e){console.warn('Invalid exported SVG skipped:',item.name,e.message);}
 }
 fs.writeFileSync(path.join(__dirname,'lawnicons-vector-map.json'),JSON.stringify([...resources.keys()].map(resource=>({resource}))));
