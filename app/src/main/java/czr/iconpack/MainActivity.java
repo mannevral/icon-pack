@@ -18,6 +18,8 @@ import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
+import android.widget.BaseAdapter;
+import android.widget.GridView;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -82,31 +84,35 @@ public class MainActivity extends Activity {
         content.setPadding(pad, dp(24), pad, pad);
         content.addView(text("Выберите иконку", 22, true));
         content.addView(text("ČEZAR · " + filter.drawables.size() + " иконок", 13, false));
-        ScrollView scroll = new ScrollView(this);
-        LinearLayout grid = new LinearLayout(this);
-        grid.setOrientation(LinearLayout.VERTICAL);
-        LinearLayout row = null;
-        int cell = getResources().getDisplayMetrics().widthPixels / 5 - dp(12);
-        for (int i = 0; i < filter.drawables.size(); i++) {
-            if (i % 5 == 0) {
-                row = new LinearLayout(this);
-                row.setOrientation(LinearLayout.HORIZONTAL);
-                grid.addView(row);
+
+        GridView grid = new GridView(this);
+        grid.setNumColumns(5);
+        grid.setVerticalSpacing(dp(8));
+        grid.setHorizontalSpacing(dp(4));
+        grid.setStretchMode(GridView.STRETCH_COLUMN_WIDTH);
+        grid.setAdapter(new BaseAdapter() {
+            @Override public int getCount() { return filter.drawables.size(); }
+            @Override public Object getItem(int position) { return filter.drawables.get(position); }
+            @Override public long getItemId(int position) { return position; }
+            @Override public View getView(int position, View recycled, android.view.ViewGroup parent) {
+                ImageView image = recycled instanceof ImageView
+                        ? (ImageView) recycled : new ImageView(MainActivity.this);
+                String name = filter.drawables.get(position);
+                int id = getResources().getIdentifier(name, "drawable", getPackageName());
+                image.setImageResource(id);
+                image.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                image.setPadding(dp(5), dp(5), dp(5), dp(5));
+                image.setLayoutParams(new GridView.LayoutParams(
+                        GridView.LayoutParams.MATCH_PARENT, dp(64)));
+                return image;
             }
-            String name = filter.drawables.get(i);
+        });
+        grid.setOnItemClickListener((parent, view, position, itemId) -> {
+            String name = filter.drawables.get(position);
             int id = getResources().getIdentifier(name, "drawable", getPackageName());
-            if (id == 0) continue;
-            ImageView image = new ImageView(this);
-            image.setImageResource(id);
-            image.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(cell, cell);
-            lp.setMargins(dp(2), dp(6), dp(2), dp(6));
-            image.setLayoutParams(lp);
-            image.setOnClickListener(v -> returnSelectedIcon(name, id));
-            row.addView(image);
-        }
-        scroll.addView(grid);
-        content.addView(scroll, new LinearLayout.LayoutParams(
+            if (id != 0) returnSelectedIcon(name, id);
+        });
+        content.addView(grid, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
         return content;
     }
